@@ -1,3 +1,9 @@
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, 56px);
+  grid-auto-rows: 56px;
+}
+
 button[mat-menu-item].mat-mdc-menu-item {
     justify-content: center;
     flex: 0 0 auto;

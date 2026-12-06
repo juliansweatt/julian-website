@@ -1,64 +1,70 @@
 @use '@angular/material' as mat;
-@use './app/resume/components/connect/connect.component' as connect;
+@use './themes/teal_theme-colors' as teal-colors;
+@use './themes/red_theme-colors' as red-colors;
+@use './themes/purple_theme-colors' as purple-colors;
+@use './themes/brown_theme-colors' as brown-colors;
 
-@function theme($palette, $accent, $hue, $dark: false) {
-  $config: (color: (
-    primary: mat.m2-define-palette($palette, 500),
-    accent: mat.m2-define-palette($accent, $hue)
-  ), typography: mat.m2-define-typography-config(), density: 0);
-  @if $dark {
-    @return mat.m2-define-dark-theme($config);
-  }
-  @return mat.m2-define-light-theme($config);
-}
-
-@mixin custom-colors($theme) {
-  .mainCard {
-    background-color: mat.get-theme-color($theme, accent, 50);
-    color: mat.get-theme-color($theme, foreground, text);
-
-    &.dark {
-      background-color: mat.get-theme-color($theme, accent, 900);
-    }
-  }
-  @include connect.svg-fills($theme);
-}
-
-$teal: theme(mat.$m2-teal-palette, mat.$m2-blue-grey-palette, 900);
 html {
-  @include mat.core-theme($teal);
-  @include mat.button-theme($teal);
-  @include mat.icon-button-theme($teal);
-  @include mat.card-theme($teal);
-  @include mat.grid-list-theme($teal);
-  @include mat.icon-theme($teal);
-  @include mat.menu-theme($teal);
-  @include mat.progress-spinner-theme($teal);
-  @include mat.toolbar-theme($teal);
-  @include mat.tooltip-theme($teal);
-  @include custom-colors($teal);
+  color-scheme: light;
+  @include mat.theme((
+    color: teal-colors.$primary-palette,
+    typography: Roboto,
+    density: 0
+  ));
 }
 
-$themes: (
-  'dark-teal': theme(mat.$m2-teal-palette, mat.$m2-blue-grey-palette, 50, true),
-  'red': theme(mat.$m2-red-palette, mat.$m2-red-palette, A100),
-  'dark-red': theme(mat.$m2-red-palette, mat.$m2-grey-palette, 50, true),
-  'purple': theme(mat.$m2-purple-palette, mat.$m2-pink-palette, A400),
-  'dark-purple': theme(mat.$m2-purple-palette, mat.$m2-grey-palette, 50, true),
-  'brown': theme(mat.$m2-brown-palette, mat.$m2-green-palette, 500),
-  'dark-brown': theme(mat.$m2-brown-palette, mat.$m2-brown-palette, 50, true)
+$palettes: (
+  'teal': teal-colors.$primary-palette,
+  'red': red-colors.$primary-palette,
+  'purple': purple-colors.$primary-palette,
+  'brown': brown-colors.$primary-palette
 );
-@each $name, $theme in $themes {
-  .#{$name}-theme {
-    @include mat.core-color($theme);
-    @include mat.button-color($theme);
-    @include mat.icon-button-color($theme);
-    @include mat.card-color($theme);
-    @include mat.icon-color($theme);
-    @include mat.menu-color($theme);
-    @include mat.progress-spinner-color($theme);
-    @include mat.toolbar-color($theme);
-    @include mat.tooltip-color($theme);
-    @include custom-colors($theme);
+
+@each $name, $palette in $palettes {
+  .#{$name}-theme, .dark-#{$name}-theme {
+    @include mat.theme((color: $palette));
   }
+
+  .#{$name}-theme {
+    color-scheme: light;
+  }
+
+  .dark-#{$name}-theme {
+    color-scheme: dark;
+  }
+}
+
+// Shared surfaces and controls follow the selected palette, including overlays.
+[class$='-theme'] {
+  @include mat.toolbar-overrides((
+    container-background-color: light-dark(var(--mat-sys-surface-container-highest), var(--mat-sys-primary-container)),
+    container-text-color: light-dark(var(--mat-sys-on-surface), var(--mat-sys-on-primary-container))
+  ));
+}
+
+// Add a little of the blue-green accent back to the light toolbar.
+.teal-theme {
+  @include mat.toolbar-overrides((
+    container-background-color: color-mix(in srgb, var(--mat-sys-primary) 10%, var(--mat-sys-surface-container-highest))
+  ));
+}
+
+app-resume > span {
+  display: block;
+  min-height: calc(100vh - 64px);
+  background: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface);
+}
+
+app-resume .mainCard {
+  @include mat.card-overrides((
+    elevated-container-color: var(--mat-sys-surface-container)
+  ));
+}
+
+// Content cards use the lightest/darkest surface for the strongest text contrast.
+app-resume .mainCard mat-card {
+  @include mat.card-overrides((
+    elevated-container-color: var(--mat-sys-surface-container-lowest)
+  ));
 }

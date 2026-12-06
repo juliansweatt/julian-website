@@ -1,3 +1,9 @@
+/* The logo has transparent lettering; give it a contrasting backing. */
+mat-toolbar img {
+    border-radius: 50%;
+    background-color: light-dark(var(--mat-sys-primary), var(--mat-sys-primary-container));
+}
+
 .spacer
 {
     display: block;
@@ -19,4 +25,8 @@
 @media only screen and (min-device-width: 768px) {
     .mobile {display:none;}
     .desktop {display:block;}
+}
+
+mat-toolbar.desktop mat-toolbar-row {
+    gap: 8px;
 }

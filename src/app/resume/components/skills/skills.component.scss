@@ -1,68 +1,25 @@
-@use '@angular/material' as mat;
+@use 'sass:color';
 
+// Keep category colors soft and consistent in both light and dark themes.
+$categories: (
+  'red': #e57373,
+  'orange': #ffb74d,
+  'yellow': #fff176,
+  'green': #81c784,
+  'blue': #64b5f6,
+  'purple': #ba68c8
+);
 
-.all{
-    background:rgba($color: black, $alpha: 0.1); // todo, this should mirror the actual angular mat background
-}
+@each $name, $background in $categories {
+  .#{$name}, .toggleButton.#{$name} {
+    background-color: $background;
+    color: #202124;
+  }
 
-.red,
-.toggleButton.red{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-red-palette, 300);
-    color: white;
-}
-.toggleButton.redInactive{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-red-palette, 100);
-    color: black;
-}
-
-.orange,
-.toggleButton.orange{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-orange-palette, 300);
-    color: white;
-}
-.toggleButton.orangeInactive{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-orange-palette, 100);
-    color: black;
-}
-
-.yellow,
-.toggleButton.yellow{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-yellow-palette, 500);
-    color: white;
-}
-.toggleButton.yellowInactive{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-yellow-palette, 100);
-    color: black;
-}
-
-.green,
-.toggleButton.green{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-green-palette, 300);
-    color: white;
-}
-.toggleButton.greenInactive{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-green-palette, 100);
-    color: black;
-}
-
-.blue,
-.toggleButton.blue{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-blue-palette, 300);
-    color: white;
-}
-.toggleButton.blueInactive{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-blue-palette, 100);
-    color: black;
-}
-
-.purple,
-.toggleButton.purple{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-purple-palette, 300);
-    color: white;
-}
-.toggleButton.purpleInactive{
-    background-color: mat.m2-get-color-from-palette(mat.$m2-purple-palette, 100);
-    color: black;
+  .toggleButton.#{$name}Inactive {
+    background-color: color.mix(white, $background, 65%);
+    color: #202124;
+  }
 }
 
 div.toggleBar{
@@ -101,15 +58,22 @@ div.toggleBar{
     transition: all 1s ease-in-out;
 }
 
-.gridContent{
-    padding-left: 5px;
-    padding-right: 5px;
-}
-/* Material's previous header reserved 32px for its leading text wrapper. */
-mat-card-header.mat-mdc-card-header {
-  padding: 0;
+.gridContent {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: clamp(1px, 6%, 10px);
 }
 
-.toggleBar {
-  transform: translateX(32px);
+.gridContent > span {
+    display: block;
+    width: 100%;
+    line-height: 1.15;
+    overflow-wrap: normal;
+}
+
+mat-card-header {
+  padding: 0;
 }
