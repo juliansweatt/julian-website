@@ -98,14 +98,46 @@ test('shows readable employment, expands both histories and links projects', asy
 
 test('sizes skills and filters each color group independently', async ({ page }) => {
   await page.goto('/resume');
-  const tiles = page.locator('.gridTile');
+  const tiles = page.locator('.gridTile:visible');
   await expect(tiles).toHaveCount(resume.skills.length);
   expect(new Set(await tiles.evaluateAll(els => els.map(el => getComputedStyle(el).width))).size).toBeGreaterThan(1);
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => page.locator('.gridContent > span').evaluateAll(labels => labels.every(el => {
+    const container = el.parentElement;
+    const style = getComputedStyle(container);
+    const box = container.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return Array.from(range.getClientRects()).every(rect =>
+      rect.left >= box.left + parseFloat(style.paddingLeft) - 1 &&
+      rect.right <= box.right - parseFloat(style.paddingRight) + 1 &&
+      rect.top >= box.top + parseFloat(style.paddingTop) - 1 &&
+      rect.bottom <= box.bottom - parseFloat(style.paddingBottom) + 1);
+  }))).toBe(true);
+  await expect.poll(() => page.locator('.gridContent > span').evaluateAll(labels => labels.every(el => {
+    const label = el as HTMLElement;
+    const container = label.parentElement;
+    const style = getComputedStyle(container);
+    const box = container.getBoundingClientRect();
+    const height = box.height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const original = label.style.fontSize;
+    label.style.fontSize = (parseFloat(getComputedStyle(label).fontSize) + 1) + 'px';
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    const tooLarge = label.getBoundingClientRect().height > height ||
+      Array.from(range.getClientRects()).some(rect =>
+        rect.left < box.left + parseFloat(style.paddingLeft) ||
+        rect.right > box.right - parseFloat(style.paddingRight) ||
+        rect.top < box.top + parseFloat(style.paddingTop) ||
+        rect.bottom > box.bottom - parseFloat(style.paddingBottom));
+    label.style.fontSize = original;
+    return tooLarge;
+  }))).toBe(true);
   const buttons = page.locator('.toggleButton');
   const colors = await buttons.evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor));
   expect(colors.length).toBe(new Set(resume.skills.map(skill => skill.category)).size);
   expect(new Set(colors).size).toBe(colors.length);
-  const names = async () => (await page.locator('.gridContent').allTextContents()).map(s => s.trim()).sort();
+  const names = async () => (await page.locator('.gridContent:visible').allTextContents()).map(s => s.trim()).sort();
   const allNames = resume.skills.map(skill => skill.name).sort();
   expect(await names()).toEqual(allNames);
   for (const button of await buttons.all()) {
@@ -131,11 +163,25 @@ test('changes palette and dark mode in the same document', async ({ page, isMobi
   await expect(toolbar).not.toHaveCSS('background-color', previous);
   await expect(page.locator('.mainCard').first()).toHaveClass(/dark/);
   const card = page.locator('app-employment mat-card').first();
-  await expect(card.locator('mat-card-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(card).toHaveCSS('color-scheme', 'dark');
   const dark = await card.evaluate(el => getComputedStyle(el).backgroundColor);
   await controls.last().click();
   await expect(card).not.toHaveCSS('background-color', dark);
   await controls.last().click();
   await expect(card).toHaveCSS('background-color', dark);
   await expect(page.locator('body')).toHaveAttribute('data-original', 'true');
+  for (const palette of ['teal', 'purple', 'brown', 'red']) {
+    await controls.first().click();
+    const popup = page.locator('.theme-menu');
+    await expect(popup.getByRole('menuitem')).toHaveCount(4);
+    expect(await popup.evaluate(el => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth)).toBe(true);
+    await page.getByRole('menuitem', { name: palette + '-theme', exact: true }).click();
+    await expect(page.locator('app-resume > span')).toHaveClass('dark-' + palette + '-theme');
+    await expect(card).toHaveCSS('color-scheme', 'dark');
+    await controls.last().click();
+    await expect(card).toHaveCSS('color-scheme', 'light');
+    await controls.last().click();
+  }
+  await page.reload();
+  await expect(page.locator('app-resume > span')).toHaveClass('dark-red-theme');
 });

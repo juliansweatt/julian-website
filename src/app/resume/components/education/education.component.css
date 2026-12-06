@@ -36,3 +36,61 @@ mat-card-title
 {
     margin: 10px auto;
 }
+
+.education-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 8px 0 0;
+    line-height: 1.5;
+}
+
+.education-details > div {
+    display: flex;
+    gap: 6px;
+}
+
+.education-details dt,
+.coursework h3 {
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.education-details dt::after {
+    content: ':';
+}
+
+.education-details dd {
+    margin: 0;
+}
+
+.coursework {
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.coursework h3 {
+    display: inline;
+    margin: 0 6px 0 0;
+}
+
+.coursework h3::after {
+    content: ':';
+}
+
+.coursework ul {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.coursework li {
+    display: inline;
+}
+
+.coursework li + li::before {
+    content: ' · ';
+    color: var(--mat-sys-outline);
+}

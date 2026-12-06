@@ -3,15 +3,14 @@
 </button>
 <button color=accent (click)="this.themeService.toggleDark();" mat-icon-button><mat-icon matTooltip="Toggle Dark Mode">brightness_3</mat-icon></button>
 
-<mat-menu #themeSelection="matMenu">
-  <mat-grid-list cols="2">
-      <mat-grid-tile *ngFor="let theme of themeService.themes">
-        <button mat-menu-item [attr.aria-label]="theme.name" (click)="themeService.changeTheme(theme.name)">
-          <div class="dot-frame">
-            <mat-icon class="chosen-dot" *ngIf="themeService.isTheme(theme.name)">check_circle</mat-icon>
-            <div class="theme-dot" [style.border-color]="theme.primary" [style.background]="theme.primary"></div>
-          </div>
-        </button>
-      </mat-grid-tile>
-    </mat-grid-list>
+<mat-menu #themeSelection="matMenu" class="theme-menu">
+  <div class="theme-options">
+    <button mat-menu-item *ngFor="let theme of themeService.themes"
+      [attr.aria-label]="theme.name" (click)="themeService.changeTheme(theme.name)">
+      <div class="dot-frame">
+        <mat-icon class="chosen-dot" *ngIf="themeService.isTheme(theme.name)">check_circle</mat-icon>
+        <div class="theme-dot" [style.border-color]="theme.primary" [style.background]="theme.primary"></div>
+      </div>
+    </button>
+  </div>
 </mat-menu>

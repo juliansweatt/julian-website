@@ -7,27 +7,27 @@
         <span class="dateRange">{{education.startDate}} - {{education.endDate}}</span>
     </mat-card-title>
     <mat-card-content>
-        <span class="minor" *ngIf="education.minor"><u>Minor</u>: {{education.minor}}<br/></span>
-        <div *ngIf="education.graduated; then graduated; else notGraduated"></div>
+      <dl class="education-details">
+        <div *ngIf="education.minor">
+          <dt>Minor</dt>
+          <dd>{{education.minor}}</dd>
+        </div>
+        <div>
+          <dt>{{education.graduated ? 'Cumulative GPA' : 'Current GPA'}}</dt>
+          <dd>{{education.gpa}} of 4.0</dd>
+        </div>
+        <div>
+          <dt>{{education.graduated ? 'Graduated' : 'Expected graduation'}}</dt>
+          <dd>{{education.endDate}}<ng-container *ngIf="education.graduated"> {{education.graduatedWith}}</ng-container></dd>
+        </div>
+      </dl>
 
-        <ng-template #graduated>
-            <span><u>Cumulative GPA</u>: {{education.gpa}} of 4.0 </span><br/>
-            <span><u>Graduated</u>: {{education.endDate}} {{education.graduatedWith}}</span>
-        </ng-template>
-
-        <ng-container *ngIf="education.courses">
-            <br />
-            <u>Relevant Coursework</u>:
-            <ng-container class="coursework" *ngFor="let course of education.courses">
-                {{course}} <strong *ngIf="course != education.courses[education.courses.length-1]">&nbsp;•&nbsp;</strong>
-            </ng-container>
-        </ng-container>
-
-
-        <ng-template #notGraduated>
-            <span><u>Current GPA</u>: {{education.gpa}} of 4.0</span> <br/>
-            <span>Expected to Graduate {{education.endDate}}</span>
-        </ng-template>
+      <section class="coursework" *ngIf="education.courses?.length">
+        <h3>Relevant coursework</h3>
+        <ul>
+          <li *ngFor="let course of education.courses">{{course}}</li>
+        </ul>
+      </section>
 
     </mat-card-content>
   </mat-card>
