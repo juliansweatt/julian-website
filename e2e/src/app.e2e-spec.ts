@@ -1,14 +1,13 @@
+import { browser } from 'protractor';
 import { AppPage } from './app.po';
 
-describe('workspace-project App', () => {
-  let page: AppPage;
-
-  beforeEach(() => {
-    page = new AppPage();
-  });
-
-  it('should display welcome message', () => {
-    page.navigateTo();
-    expect(page.getParagraphText()).toEqual('Welcome to Julian!');
+describe('Main navigation', () => {
+  it('opens the résumé from the home page', async () => {
+    const page = new AppPage();
+    await page.navigateTo();
+    expect(await browser.getCurrentUrl()).toMatch(/\/home$/);
+    await page.openResume();
+    expect(await browser.getCurrentUrl()).toMatch(/\/resume$/);
+    expect(await page.employmentHeading().isDisplayed()).toBe(true);
   });
 });

@@ -20,9 +20,9 @@ Use two-space indentation, single quotes, and semicolons in TypeScript. Use Pasc
 
 ## Testing
 
-Place Jasmine unit tests in `*.spec.ts` files beside the code they exercise. Run them once with Karma using `npm test -- --watch=false --browsers=ChromeHeadless`. Both Firebase workflows run this suite before building and deploying.
+Place Jasmine unit tests in `*.spec.ts` files beside the code they exercise. Run them once with Karma using `npm test -- --watch=false --browsers=ChromeHeadless`. Both Firebase workflows run the unit and end-to-end suites before deployment.
 
-Put browser scenarios in `e2e/src/*.e2e-spec.ts`. Run `npm run e2e` to execute them with Protractor and Chrome. The repository specifies no minimum coverage percentage.
+Put browser scenarios in `e2e/src/*.e2e-spec.ts`. Install Chrome and a matching ChromeDriver on your PATH (or set `CHROMEDRIVER` to its absolute path). Run `npm run e2e` to exercise the site with Protractor in headless Chrome. The repository specifies no minimum coverage percentage.
 
 ## Commits, pull requests, and publishing
 
