@@ -80,7 +80,7 @@
             "karmaConfig": "src/karma.conf.js",
             "styles": [
               "src/styles.scss",
-              "src/assets"
+              "src/resume-theme.scss"
             ],
             "scripts": [],
             "assets": [
@@ -110,6 +110,7 @@
         "e2e": {
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
+            "webdriverUpdate": false,
             "protractorConfig": "e2e/protractor.conf.js",
             "devServerTarget": "Julian:serve"
           },

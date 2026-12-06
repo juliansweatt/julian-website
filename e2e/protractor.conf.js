@@ -9,8 +9,10 @@ exports.config = {
     './src/**/*.e2e-spec.ts'
   ],
   capabilities: {
-    'browserName': 'chrome'
+    browserName: 'chrome',
+    'goog:chromeOptions': { args: ['--headless', '--window-size=1280,900'] }
   },
+  chromeDriver: process.env.CHROMEDRIVER || require('which').sync('chromedriver'),
   directConnect: true,
   baseUrl: 'http://localhost:4200/',
   framework: 'jasmine',

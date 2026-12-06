@@ -5,7 +5,11 @@ export class AppPage {
     return browser.get('/');
   }
 
-  getParagraphText() {
-    return element(by.css('app-root h1')).getText();
+  openResume() {
+    return element(by.buttonText('Résumé')).click();
+  }
+
+  employmentHeading() {
+    return element(by.cssContainingText('mat-card-title', 'Employment'));
   }
 }
