@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { date, location } from '../../resume.component';
-import { JsonImportService } from '../../services/json-import.service';
+import { EmploymentDetail, JsonImportService } from '../../services/json-import.service';
 
 class job
 {
@@ -9,18 +9,18 @@ class job
   endDate: date;
   jobTitle: string;
   location: location;
-  details: Array<string>;
+  details: Array<EmploymentDetail>;
   important: boolean;
 
   constructor(employer: string, startDate:date, endDate:date, jobTitle:string, 
-    location: location, details: Array<string> = new Array(), important:boolean = true)
+    location: location, details: Array<string | EmploymentDetail> = new Array(), important:boolean = true)
   {
     this.employer= employer;
     this.startDate=startDate;
     this.endDate=endDate;
     this.jobTitle=jobTitle;
     this.location=location;
-    this.details=details;
+    this.details = details.map(detail => typeof detail === 'string' ? { text: detail } : detail);
     this.important=important;
   }
 }

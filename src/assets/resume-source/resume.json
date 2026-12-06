@@ -3,16 +3,6 @@
     "education": [
         {
             "institution": "Florida State University",
-            "startDate": {
-                "month": 8,
-                "day": 0,
-                "year": 2015
-            },
-            "endDate": {
-                "month": 12,
-                "day": 0,
-                "year": 2019
-            },
             "degree": "Computer Science B.S. & Computational Biology B.S.",
             "minor": "Mathematics",
             "gpa": 3.14,
@@ -46,19 +36,9 @@
         },
         {
             "institution": "Pensacola High School",
-            "startDate": {
-                "month": 8,
-                "day": 0,
-                "year": 2012
-            },
-            "endDate": {
-                "month": 6,
-                "day": 0,
-                "year": 2015
-            },
             "degree": "International Baccalaureate Diploma & Florida Scholar's Diploma",
             "gpa": 4.2,
-            "location":{
+            "location": {
                 "city": "Pensacola",
                 "zipCode": null,
                 "state": "FL",
@@ -70,7 +50,7 @@
             "important": false
         }
     ],
-    "employment":[
+    "employment": [
         {
             "employer": "Amazon Web Services",
             "startDate": {
@@ -80,13 +60,25 @@
             },
             "jobTitle": "Software Engineer",
             "location": {
-                "city": "Seattle",
+                "city": "San Francisco",
                 "zipCode": null,
-                "state": "WA",
+                "state": "CA",
                 "country": null
             },
             "details": [
-                "Designing and developing cloud software for EC2 Wavelength and other EC2 Edge projects."
+                "Designed and developed cloud software across AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access.",
+                {
+                    "text": "Led IPv6 support for AWS Client VPN.",
+                    "link": "https://aws.amazon.com/about-aws/whats-new/2025/08/aws-client-vpn-connectivity-ipv6-resources/"
+                },
+                {
+                    "text": "Led native AWS Transit Gateway integration for AWS Client VPN.",
+                    "link": "https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-client-vpn-native-aws-transit-gateway-attachment/"
+                },
+                {
+                    "text": "Tech Lead for Glamazon, Amazon’s LGBT+ employee-led group.",
+                    "link": "https://www.aboutamazon.com/news/tag/glamazon"
+                }
             ],
             "important": true
         },
@@ -252,7 +244,7 @@
             "important": false
         }
     ],
-    "projects":[
+    "projects": [
         {
             "name": "Open Access Data Visualization",
             "role": "Contracted Software Engineer",
@@ -267,7 +259,7 @@
                 "Developed a tool to visualize over 10,000 works of art using D3 and Javascript",
                 "Deployed an interactive system to debut Cleveland Museum of Art’s Open Access Project, extending free access of the 6th largest art collection in the United States to the public"
             ],
-            "link": "http://www.clevelandart.org/art/collection/plot",
+            "link": "",
             "important": true
         },
         {
@@ -292,12 +284,12 @@
     "skills": [
         {
             "name": "C++",
-            "skillLevel": 3,
+            "skillLevel": 1,
             "category": "Languages"
         },
         {
             "name": "C",
-            "skillLevel": 2,
+            "skillLevel": 1,
             "category": "Languages"
         },
         {
@@ -306,8 +298,8 @@
             "category": "Languages"
         },
         {
-            "name": "Java Script & Type Script",
-            "skillLevel": 3,
+            "name": "JavaScript & TypeScript",
+            "skillLevel": 2,
             "category": "Languages"
         },
         {
@@ -326,23 +318,18 @@
             "category": "Languages"
         },
         {
-            "name": "MIPS Assembly",
-            "skillLevel": 1,
-            "category": "Languages"
-        },
-        {
             "name": "Python",
             "skillLevel": 3,
             "category": "Languages"
         },
         {
-            "name": "Shell",
+            "name": "SQL",
             "skillLevel": 1,
             "category": "Languages"
         },
         {
-            "name": "SQL",
-            "skillLevel": 1,
+            "name": "Dart (Flutter)",
+            "skillLevel": 2,
             "category": "Languages"
         },
         {
@@ -367,17 +354,17 @@
         },
         {
             "name": "Amazon Elastic Search",
-            "skillLevel": 3,
+            "skillLevel": 1,
             "category": "Cloud"
         },
         {
             "name": "AWS API Gateway",
-            "skillLevel": 3,
+            "skillLevel": 2,
             "category": "Cloud"
         },
         {
             "name": "AWS Lambda",
-            "skillLevel": 3,
+            "skillLevel": 2,
             "category": "Cloud"
         },
         {
@@ -396,28 +383,43 @@
             "category": "Cloud"
         },
         {
-            "name": "Agile",
+            "name": "AWS EC2",
             "skillLevel": 2,
-            "category": "Misc"
+            "category": "Cloud"
         },
         {
-            "name": "Kanban",
+            "name": "AWS S3",
+            "skillLevel": 1,
+            "category": "Cloud"
+        },
+        {
+            "name": "AWS Client VPN",
+            "skillLevel": 3,
+            "category": "Cloud"
+        },
+        {
+            "name": "Amazon Verified Access",
+            "skillLevel": 3,
+            "category": "Cloud"
+        },
+        {
+            "name": "AWS CodeDeploy",
+            "skillLevel": 1,
+            "category": "Cloud"
+        },
+        {
+            "name": "AWS GovCloud",
             "skillLevel": 2,
-            "category": "Misc"
+            "category": "Cloud"
+        },
+        {
+            "name": "AWS Local Zones",
+            "skillLevel": 2,
+            "category": "Cloud"
         },
         {
             "name": "Git",
             "skillLevel": 2,
-            "category": "Misc"
-        },
-        {
-            "name": "Git Lab",
-            "skillLevel": 1,
-            "category": "Misc"
-        },
-        {
-            "name": "Jenkins",
-            "skillLevel": 1,
             "category": "Misc"
         },
         {
@@ -426,18 +428,13 @@
             "category": "Misc"
         },
         {
-            "name": "Spring",
+            "name": "Florida Notary Public",
+            "skillLevel": 1,
+            "category": "Misc"
+        },
+        {
+            "name": "Adobe Certified Web Designer",
             "skillLevel": 2,
-            "category": "Misc"
-        },
-        {
-            "name": "Maven",
-            "skillLevel": 1,
-            "category": "Misc"
-        },
-        {
-            "name": "Oracle DB",
-            "skillLevel": 1,
             "category": "Misc"
         },
         {
@@ -457,7 +454,7 @@
         },
         {
             "name": "Linux",
-            "skillLevel": 2,
+            "skillLevel": 3,
             "category": "Operating Systems"
         },
         {
@@ -468,42 +465,52 @@
         {
             "name": "XCode",
             "skillLevel": 2,
-            "category": "IDEs"
+            "category": "Developer Tools"
         },
         {
             "name": "Auto Cad",
             "skillLevel": 1,
-            "category": "IDEs"
+            "category": "Developer Tools"
         },
         {
             "name": "Visual Studio",
             "skillLevel": 3,
-            "category": "IDEs"
+            "category": "Developer Tools"
         },
         {
             "name": "Android Studio",
             "skillLevel": 2,
-            "category": "IDEs"
+            "category": "Developer Tools"
         },
         {
             "name": "IntelliJ",
             "skillLevel": 3,
-            "category": "IDEs"
+            "category": "Developer Tools"
         },
         {
             "name": "Logix",
             "skillLevel": 1,
-            "category": "IDEs"
+            "category": "Developer Tools"
         },
         {
-            "name": "Florida Notary Public",
+            "name": "Autodesk Inventor",
             "skillLevel": 1,
-            "category": "Licenses"
+            "category": "Developer Tools"
         },
         {
-            "name": "Adobe Certified Web Designer",
+            "name": "Claude",
+            "skillLevel": 3,
+            "category": "Developer Tools"
+        },
+        {
+            "name": "Codex",
+            "skillLevel": 3,
+            "category": "Developer Tools"
+        },
+        {
+            "name": "Kiro",
             "skillLevel": 2,
-            "category": "Licenses"
+            "category": "Developer Tools"
         }
     ],
     "skillShuffle": true,
