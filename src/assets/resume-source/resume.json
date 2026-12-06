@@ -318,11 +318,6 @@
             "category": "Languages"
         },
         {
-            "name": "MIPS Assembly",
-            "skillLevel": 1,
-            "category": "Languages"
-        },
-        {
             "name": "Python",
             "skillLevel": 3,
             "category": "Languages"
@@ -433,6 +428,16 @@
             "category": "Misc"
         },
         {
+            "name": "Florida Notary Public",
+            "skillLevel": 1,
+            "category": "Misc"
+        },
+        {
+            "name": "Adobe Certified Web Designer",
+            "skillLevel": 2,
+            "category": "Misc"
+        },
+        {
             "name": "MacOS",
             "skillLevel": 3,
             "category": "Operating Systems"
@@ -506,16 +511,6 @@
             "name": "Kiro",
             "skillLevel": 2,
             "category": "Developer Tools"
-        },
-        {
-            "name": "Florida Notary Public",
-            "skillLevel": 1,
-            "category": "Misc"
-        },
-        {
-            "name": "Adobe Certified Web Designer",
-            "skillLevel": 2,
-            "category": "Misc"
         }
     ],
     "skillShuffle": true,
