@@ -38,3 +38,6 @@ Thumbs.db
 .firebaserc
 .firebase/hosting.ZGlzdC9KdWxpYW4.cache
 *.log
+
+/.angular/
+/test-results/

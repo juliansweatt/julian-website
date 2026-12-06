@@ -1,7 +1,7 @@
-@import '~@angular/material/theming';
+@use '@angular/material' as mat;
 
 @mixin svg-fills($theme) {
     svg{
-        fill: mat-color(map-get($theme, primary), 500);
+        fill: mat.get-theme-color($theme, primary, 500);
     }
 }

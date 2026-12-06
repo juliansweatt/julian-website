@@ -1,95 +1,64 @@
-@import '~@angular/material/theming';
-@import './component-themes.scss';
-@include mat-core();
+@use '@angular/material' as mat;
+@use './app/resume/components/connect/connect.component' as connect;
 
-// Skills Grid Colors
-$red:    mat-palette($mat-red, 300);
-$orange: mat-palette($mat-orange, 300);
-$yellow: mat-palette($mat-yellow, 500);
-$green:  mat-palette($mat-green, 300);
-$blue:   mat-palette($mat-blue, 300);
-$purple: mat-palette($mat-purple, 300);
-
-// Teal Theme (Light)
-$primary: mat-palette($mat-teal, 500);
-$accent:  mat-palette($mat-blue-grey, 900);
-$warn:    mat-palette($mat-red);
-$teal-theme: mat-light-theme($primary, $accent, $warn);
-@include angular-material-theme($teal-theme);
-@include component-themes($teal-theme);
-
-// Teal Theme (Dark)
-$primary: mat-palette($mat-teal, 500);
-$accent:  mat-palette($mat-blue-grey, 50);
-$warn:    mat-palette($mat-red);
-$dark-teal-theme: mat-dark-theme($primary, $accent, $warn);
-.dark-teal-theme{
-    @include angular-material-theme($dark-teal-theme);
-    @include component-themes($dark-teal-theme);
+@function theme($palette, $accent, $hue, $dark: false) {
+  $config: (color: (
+    primary: mat.m2-define-palette($palette, 500),
+    accent: mat.m2-define-palette($accent, $hue)
+  ), typography: mat.m2-define-typography-config(), density: 0);
+  @if $dark {
+    @return mat.m2-define-dark-theme($config);
+  }
+  @return mat.m2-define-light-theme($config);
 }
 
-// Red Theme (Light)
-$primary: mat-palette($mat-red, 500);
-$accent:  mat-palette($mat-red, A100);
-$warn:    mat-palette($mat-red);
-$red-theme:   mat-light-theme($primary, $accent, $warn);
+@mixin custom-colors($theme) {
+  .mainCard {
+    background-color: mat.get-theme-color($theme, accent, 50);
+    color: mat.get-theme-color($theme, foreground, text);
 
-.red-theme{
-    @include angular-material-theme($red-theme);
-    @include component-themes($red-theme);
+    &.dark {
+      background-color: mat.get-theme-color($theme, accent, 900);
+    }
+  }
+  @include connect.svg-fills($theme);
 }
 
-// Red Theme (Dark)
-$primary: mat-palette($mat-red, 500);
-$accent:  mat-palette($mat-gray, 50);
-$warn:    mat-palette($mat-red);
-$dark-red-theme:   mat-dark-theme($primary, $accent, $warn);
-
-.dark-red-theme{
-    @include angular-material-theme($dark-red-theme);
-    @include component-themes($dark-red-theme);
+$teal: theme(mat.$m2-teal-palette, mat.$m2-blue-grey-palette, 900);
+html {
+  @include mat.core-theme($teal);
+  @include mat.button-theme($teal);
+  @include mat.icon-button-theme($teal);
+  @include mat.card-theme($teal);
+  @include mat.grid-list-theme($teal);
+  @include mat.icon-theme($teal);
+  @include mat.menu-theme($teal);
+  @include mat.progress-spinner-theme($teal);
+  @include mat.toolbar-theme($teal);
+  @include mat.tooltip-theme($teal);
+  @include custom-colors($teal);
 }
 
-// Purple Theme (Light)
-$primary: mat-palette($mat-purple, 500);
-$accent:  mat-palette($mat-pink, A400);
-$warn:    mat-palette($mat-red);
-$purple-theme:   mat-light-theme($primary, $accent, $warn);
-
-.purple-theme{
-    @include angular-material-theme($purple-theme);
-    @include component-themes($purple-theme);
-}
-
-// Purple Theme (Dark)
-$primary: mat-palette($mat-purple, 500);
-$accent:  mat-palette($mat-gray, 50);
-$warn:    mat-palette($mat-red);
-$dark-purple-theme:   mat-dark-theme($primary, $accent, $warn);
-
-.dark-purple-theme{
-    @include angular-material-theme($dark-purple-theme);
-    @include component-themes($dark-purple-theme);
-}
-
-// Brown Theme (Light)
-$primary: mat-palette($mat-brown, 500);
-$accent:  mat-palette($mat-green, 500);
-$warn:    mat-palette($mat-red);
-$brown-theme:   mat-light-theme($primary, $accent, $warn);
-
-.brown-theme{
-    @include angular-material-theme($brown-theme);
-    @include component-themes($brown-theme);
-}
-
-// Brown Theme (Dark)
-$primary: mat-palette($mat-brown, 500);
-$accent:  mat-palette($mat-brown, 50);
-$warn:    mat-palette($mat-red);
-$dark-brown-theme:   mat-dark-theme($primary, $accent, $warn);
-
-.dark-brown-theme{
-    @include angular-material-theme($dark-brown-theme);
-    @include component-themes($dark-brown-theme);
+$themes: (
+  'dark-teal': theme(mat.$m2-teal-palette, mat.$m2-blue-grey-palette, 50, true),
+  'red': theme(mat.$m2-red-palette, mat.$m2-red-palette, A100),
+  'dark-red': theme(mat.$m2-red-palette, mat.$m2-grey-palette, 50, true),
+  'purple': theme(mat.$m2-purple-palette, mat.$m2-pink-palette, A400),
+  'dark-purple': theme(mat.$m2-purple-palette, mat.$m2-grey-palette, 50, true),
+  'brown': theme(mat.$m2-brown-palette, mat.$m2-green-palette, 500),
+  'dark-brown': theme(mat.$m2-brown-palette, mat.$m2-brown-palette, 50, true)
+);
+@each $name, $theme in $themes {
+  .#{$name}-theme {
+    @include mat.core-color($theme);
+    @include mat.button-color($theme);
+    @include mat.icon-button-color($theme);
+    @include mat.card-color($theme);
+    @include mat.icon-color($theme);
+    @include mat.menu-color($theme);
+    @include mat.progress-spinner-color($theme);
+    @include mat.toolbar-color($theme);
+    @include mat.tooltip-color($theme);
+    @include custom-colors($theme);
+  }
 }

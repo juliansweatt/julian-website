@@ -1,25 +1,16 @@
 {
-  "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
-    "module": "esnext",
-    "outDir": "./dist/out-tsc",
-    "sourceMap": true,
-    "declaration": false,
-    "moduleResolution": "node",
-    "emitDecoratorMetadata": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "experimentalDecorators": true,
-    "target": "es5",
-    "typeRoots": [
-      "node_modules/@types"
-    ],
+    "useDefineForClassFields": false,
     "lib": [
-      "es2017",
-      "dom"
+      "ES2022",
+      "DOM"
     ],
-    "paths": {
-      "core-js/es7/reflect": ["./node_modules/core-js/proposals/reflect-metadata"],
-      "core-js/es6/*": ["./node_modules/core-js/es/*"]
-    }
+    "skipLibCheck": true,
+    "strict": false,
+    "isolatedModules": true
   }
 }

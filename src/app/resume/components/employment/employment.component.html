@@ -6,11 +6,11 @@
           <span class="dateRange">{{job.startDate}} - <span *ngIf="job.endDate; else pastEmployer">{{job.endDate}}</span><ng-template #pastEmployer>Current</ng-template></span> | <span class="location">{{job.location}}</span>
       </mat-card-title>
       <mat-card-content>
-        <mat-list>
-          <mat-list-item class="details" *ngFor="let detail of job.details">
+        <ul class="resume-details">
+          <li class="details" *ngFor="let detail of job.details">
               <mat-icon>chevron_right</mat-icon>{{detail}}
-          </mat-list-item>
-        </mat-list>
+          </li>
+        </ul>
       </mat-card-content>
     </mat-card>
 </div>
@@ -20,6 +20,6 @@
         <button color=accent class="show" mat-icon-button (click)="toggleShow();"><mat-icon matTooltip="View More">expand_more</mat-icon></button>
     </ng-template>
     <ng-template #displayingAll>
-        <button color=accent class="show" mat-icon-button mat-icon-button (click)="toggleShow();"><mat-icon matTooltip="View Less">expand_less</mat-icon></button>
+        <button color=accent class="show" mat-icon-button (click)="toggleShow();"><mat-icon matTooltip="View Less">expand_less</mat-icon></button>
     </ng-template>
 </mat-card-footer>

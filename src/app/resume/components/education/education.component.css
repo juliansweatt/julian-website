@@ -1,4 +1,4 @@
-.mat-card-title
+mat-card-title
 {
     font-size: 15pt;
 }
@@ -26,13 +26,13 @@
     font-size: 12pt;
 }
 
-.mat-icon-button.show
+[mat-icon-button].show
 {
     display: flex;
     justify-content: center;
 }
 
-.mat-icon-button
+[mat-icon-button]
 {
     margin: 10px auto;
 }
