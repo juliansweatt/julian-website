@@ -12,32 +12,6 @@ export class skill{
     this.skillLevel = skillLevel;
     this.category = category;
   }
-
-  getFontSize():string{
-    let splitString:Array<string> = this.name.split(' ');
-    let longestStringLength: number = 0;
-    let size: number = (innerWidth/(100)) * this.skillLevel;
-
-    if(splitString.length > 1 )
-    {
-      for( let substring of splitString )
-      {
-        if( substring.length > longestStringLength)
-        {
-          longestStringLength = substring.length;
-        }
-      }
-    }
-
-    if(longestStringLength > 6)
-    {
-      size = size * .75
-    }
-
-    
-    let sizeString: string = "" + size + "pt";
-    return sizeString;
-  }
 }
 
 export class skillCategory
@@ -80,12 +54,16 @@ export class SkillsComponent implements OnInit {
   categoryArray: Array<any> = null;
   colors:Array<string>=["red","orange","yellow","green","blue","purple"];
 
-  public innerWidth: number;
+  columns = this.getColumns();
 
-  @HostListener('window:resize', ['$event'])
-    onResize(event) {
-    this.innerWidth = window.innerWidth;
-  } 
+  @HostListener('window:resize')
+  onResize(): void {
+    this.columns = this.getColumns();
+  }
+
+  private getColumns(): number {
+    return window.innerWidth <= 600 ? 6 : window.innerWidth <= 900 ? 10 : 15;
+  }
 
   constructor( private json: JsonImportService ) {
     json.jsonReady.subscribe(ready=>{

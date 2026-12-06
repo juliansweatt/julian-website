@@ -58,10 +58,22 @@ div.toggleBar{
     transition: all 1s ease-in-out;
 }
 
-.gridContent{
-    padding-left: 5px;
-    padding-right: 5px;
+.gridContent {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: clamp(1px, 6%, 10px);
 }
+
+.gridContent > span {
+    display: block;
+    width: 100%;
+    line-height: 1.15;
+    overflow-wrap: normal;
+}
+
 mat-card-header {
   padding: 0;
 }

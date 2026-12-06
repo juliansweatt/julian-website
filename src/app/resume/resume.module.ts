@@ -8,6 +8,7 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { FitSkillTextDirective } from './components/skills/fit-skill-text.directive';
 import { SkillsComponent } from './components/skills/skills.component';
 import { ConnectComponent } from './components/connect/connect.component';
 import { provideHttpClient } from '@angular/common/http';
@@ -21,6 +22,7 @@ import { ResumeComponent } from './resume.component';
     EducationComponent,
     EmploymentComponent,
     SkillsComponent,
+    FitSkillTextDirective,
     ConnectComponent,
     ProjectsComponent,
     ResumeComponent
