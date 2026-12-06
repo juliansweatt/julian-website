@@ -24,6 +24,21 @@ Place Jasmine unit tests in `*.spec.ts` files beside the code they exercise. Run
 
 Put browser scenarios in `e2e/src/*.e2e-spec.ts`. Install Chrome and a matching ChromeDriver on your PATH (or set `CHROMEDRIVER` to its absolute path). Run `npm run e2e` to exercise the site with Protractor in headless Chrome. The repository specifies no minimum coverage percentage.
 
+## Git workflow
+
+Do all work on a topic branch and merge it through a GitHub pull request. Never commit directly to the default branch. This repository currently uses `master` as its main branch.
+
+Name branches `<prefix>/<short-description>` according to the kind of work.
+
+- `feature/` for new functionality, such as `feature/license-page`.
+- `bug/` for bug fixes, such as `bug/ios-26-versions`.
+- `chore/` for maintenance, tooling, and other non-functional changes, such as `chore/git-workflow`.
+- `imp/` for incremental improvements to existing features, such as `imp/12-hour-timestamps`.
+- `test/` for CI and test infrastructure, such as `test/xcode-cloud`.
+- Reserve `Codex/` for branches automatically named by Codex’s GitHub integration. Use a work-specific prefix whenever possible.
+
+Tart checkpoint commits are fine locally. Before opening or updating a PR, squash or drop those checkpoints so the PR contains only descriptive commits for the changes being delivered.
+
 ## Commits, pull requests, and publishing
 
 Use short, descriptive commit subjects like the repository’s “Update Angular.” Open PRs from a branch in this repository to receive a Firebase preview.
