@@ -131,11 +131,25 @@ test('changes palette and dark mode in the same document', async ({ page, isMobi
   await expect(toolbar).not.toHaveCSS('background-color', previous);
   await expect(page.locator('.mainCard').first()).toHaveClass(/dark/);
   const card = page.locator('app-employment mat-card').first();
-  await expect(card.locator('mat-card-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(card).toHaveCSS('color-scheme', 'dark');
   const dark = await card.evaluate(el => getComputedStyle(el).backgroundColor);
   await controls.last().click();
   await expect(card).not.toHaveCSS('background-color', dark);
   await controls.last().click();
   await expect(card).toHaveCSS('background-color', dark);
   await expect(page.locator('body')).toHaveAttribute('data-original', 'true');
+  for (const palette of ['teal', 'purple', 'brown', 'red']) {
+    await controls.first().click();
+    const popup = page.locator('.theme-menu');
+    await expect(popup.getByRole('menuitem')).toHaveCount(4);
+    expect(await popup.evaluate(el => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth)).toBe(true);
+    await page.getByRole('menuitem', { name: palette + '-theme', exact: true }).click();
+    await expect(page.locator('app-resume > span')).toHaveClass('dark-' + palette + '-theme');
+    await expect(card).toHaveCSS('color-scheme', 'dark');
+    await controls.last().click();
+    await expect(card).toHaveCSS('color-scheme', 'light');
+    await controls.last().click();
+  }
+  await page.reload();
+  await expect(page.locator('app-resume > span')).toHaveClass('dark-red-theme');
 });

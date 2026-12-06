@@ -1,7 +1,3 @@
-@use '@angular/material' as mat;
-
-@mixin svg-fills($theme) {
-    svg{
-        fill: mat.get-theme-color($theme, primary, 500);
-    }
+svg {
+  fill: var(--mat-sys-primary);
 }
