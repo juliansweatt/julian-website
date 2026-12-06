@@ -8,7 +8,9 @@
       <mat-card-content>
         <ul class="resume-details">
           <li class="details" *ngFor="let detail of job.details">
-              <mat-icon>chevron_right</mat-icon>{{detail}}
+              <mat-icon>chevron_right</mat-icon>
+              <a *ngIf="detail.link; else plainDetail" [href]="detail.link" target="_blank" rel="noopener noreferrer">{{detail.text}}</a>
+              <ng-template #plainDetail>{{detail.text}}</ng-template>
           </li>
         </ul>
       </mat-card-content>

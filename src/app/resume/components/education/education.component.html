@@ -3,8 +3,7 @@
     <mat-card-title>
         <span class="institution">{{education.institution}}</span>&nbsp;
         <span class="degree">{{education.degree}}</span><br/>
-        <span class="location">{{education.location}}</span> | 
-        <span class="dateRange">{{education.startDate}} - {{education.endDate}}</span>
+        <span class="location">{{education.location}}</span>
     </mat-card-title>
     <mat-card-content>
         <span class="minor" *ngIf="education.minor"><u>Minor</u>: {{education.minor}}<br/></span>
@@ -12,7 +11,7 @@
 
         <ng-template #graduated>
             <span><u>Cumulative GPA</u>: {{education.gpa}} of 4.0 </span><br/>
-            <span><u>Graduated</u>: {{education.endDate}} {{education.graduatedWith}}</span>
+            <span *ngIf="education.graduatedWith"><u>Graduated</u>: {{education.graduatedWith}}</span>
         </ng-template>
 
         <ng-container *ngIf="education.courses">
@@ -26,7 +25,6 @@
 
         <ng-template #notGraduated>
             <span><u>Current GPA</u>: {{education.gpa}} of 4.0</span> <br/>
-            <span>Expected to Graduate {{education.endDate}}</span>
         </ng-template>
 
     </mat-card-content>

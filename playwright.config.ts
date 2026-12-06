@@ -1,6 +1,10 @@
 import { defineConfig } from '@playwright/test';
 
-const baseURL = process.env.E2E_BASE_URL || 'http://127.0.0.1:4200';
+const port = Number(process.env.E2E_PORT || '4317');
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('E2E_PORT must be an integer between 1 and 65535.');
+}
+const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './e2e/src',
@@ -11,8 +15,8 @@ export default defineConfig({
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
   ],
   webServer: process.env.E2E_BASE_URL ? undefined : {
-    command: 'npm start -- --host 127.0.0.1',
+    command: `npm start -- --host 127.0.0.1 --port ${port}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
 });
