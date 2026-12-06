@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, HostListener } from '@angular/core';
 import { JsonImportService } from '../../services/json-import.service';
 
 export class skill{
@@ -68,6 +68,8 @@ export class skillCategory
 }
 
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-skills',
   templateUrl: './skills.component.html',
   styleUrls: ['./skills.component.scss']

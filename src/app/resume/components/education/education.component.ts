@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { date, location } from '../../resume.component';
 import { JsonImportService } from '../../services/json-import.service';
-import { delay } from 'q';
 
 class education
 {
@@ -34,6 +33,8 @@ class education
 }
 
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-education',
   templateUrl: './education.component.html',
   styleUrls: ['./education.component.css']

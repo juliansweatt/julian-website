@@ -1,13 +1,14 @@
-import { browser } from 'protractor';
-import { AppPage } from './app.po';
+import { expect, test } from '@playwright/test';
 
-describe('Main navigation', () => {
-  it('opens the résumé from the home page', async () => {
-    const page = new AppPage();
-    await page.navigateTo();
-    expect(await browser.getCurrentUrl()).toMatch(/\/home$/);
-    await page.openResume();
-    expect(await browser.getCurrentUrl()).toMatch(/\/resume$/);
-    expect(await page.employmentHeading().isDisplayed()).toBe(true);
-  });
+test('opens the résumé from home', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/home$/);
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Navigation dropdown menu' }).click();
+    await page.getByRole('menuitem', { name: /Résumé/ }).click();
+  } else {
+    await page.getByRole('button', { name: 'Résumé' }).click();
+  }
+  await expect(page).toHaveURL(/\/resume$/);
+  await expect(page.locator('.mainCard > mat-card-title').first()).toHaveText('Employment');
 });

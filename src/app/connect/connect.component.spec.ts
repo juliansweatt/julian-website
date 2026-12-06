@@ -1,6 +1,5 @@
 import { AppModule } from '../app.module';
-import { RouterTestingModule } from '@angular/router/testing';
-import { ComponentFixture, TestBed, async } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ConnectComponent } from './connect.component';
 
@@ -8,12 +7,12 @@ describe('ConnectComponent', () => {
   let component: ConnectComponent;
   let fixture: ComponentFixture<ConnectComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      imports: [AppModule, RouterTestingModule]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AppModule]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ConnectComponent);
@@ -28,14 +27,14 @@ describe('ConnectComponent', () => {
     [12, 1, 'christmas'], [12, 25, 'christmas'], [12, 26, 'pride'], [12, 31, 'monochrome_light']
   ].forEach(([month, day, theme]) => {
     it('applies ' + theme + ' on ' + month + '/' + day + ' to both layouts', () => {
-      jasmine.clock().mockDate(new Date(2026, Number(month) - 1, Number(day), 12));
+      vi.setSystemTime(new Date(2026, Number(month) - 1, Number(day), 12));
       try {
         fixture.detectChanges();
         for (const layout of ['desktop', 'mobile']) {
           expect(fixture.nativeElement.querySelector('.' + theme + ' .' + layout + '-version')).toBeTruthy();
         }
       } finally {
-        jasmine.clock().uninstall();
+        vi.useRealTimers();
       }
     });
   });

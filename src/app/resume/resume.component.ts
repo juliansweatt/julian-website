@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { JsonImportService } from './services/json-import.service';
 import { ThemeControlService } from '../services/theme-control.service';
 import { OverlayContainer } from '@angular/cdk/overlay';
@@ -105,6 +105,8 @@ export class location
 }
 
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-resume',
   templateUrl: './resume.component.html',
   styleUrls: ['./resume.component.css']

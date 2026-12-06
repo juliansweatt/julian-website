@@ -1,4 +1,5 @@
-[mat-menu-item] {
+button[mat-menu-item].mat-mdc-menu-item {
+    justify-content: center;
     flex: 0 0 auto;
     padding: 0px;
     overflow: hidden;
@@ -22,7 +23,8 @@
     height: 100%;
 }
 
-.chosen-dot{
+.dot-frame .chosen-dot{
+    margin: 0;
     color: white;
     position: absolute;
     left: 50%; top: 50%;

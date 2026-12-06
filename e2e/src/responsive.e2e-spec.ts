@@ -1,183 +1,141 @@
-import { $, $$, browser, by, element } from 'protractor';
-import { Command } from 'selenium-webdriver/lib/command';
+import { expect, test } from '@playwright/test';
+import resume from '../../src/assets/resume-source/resume.json';
 
-// The site's breakpoint uses device-width, so resizing the window alone is insufficient.
-async function devTools(cmd: string, params: object) {
-  const driver: any = browser.driver;
-  driver.getExecutor().defineCommand('cdp', 'POST', '/session/:sessionId/goog/cdp/execute');
-  await driver.schedule(new Command('cdp').setParameters({ cmd, params }), cmd);
-}
+test('animates the desktop orbits and responds to hover and theme changes', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/connect');
+  await expect(page.locator('.mobile-version')).toBeHidden();
+  const planets = page.locator('.planet');
+  await expect(planets).toHaveCount(6);
+  const transform = await planets.first().evaluate(el => getComputedStyle(el).transform);
+  await expect(planets.first()).not.toHaveCSS('transform', transform);
+  for (const planet of await planets.all()) {
+    await expect(planet).toHaveCSS('animation-iteration-count', /infinite/);
+  }
+  const rings = page.locator('[id^=orbit]');
+  await expect.poll(() => rings.evaluateAll(els => els.every(el =>
+    !el.getAnimations().length && getComputedStyle(el).borderTopColor === 'rgba(0, 0, 0, 0)')), { timeout: 7000 }).toBe(true);
+  const center = page.locator('#center');
+  await center.hover();
+  for (const planet of await planets.all()) {
+    await expect(planet).toHaveCSS('animation-play-state', 'paused');
+  }
+  for (const ring of await rings.all()) {
+    await expect(ring).not.toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
+  }
+  const theme = page.locator('#css-theme-control');
+  const before = await theme.getAttribute('class');
+  await center.click();
+  await expect(theme).not.toHaveClass(before!);
+  await planets.first().hover({ force: true });
+  await expect(planets.first()).toHaveCSS('animation-play-state', 'paused');
+  for (const planet of (await planets.all()).slice(1)) {
+    await expect(planet).toHaveCSS('animation-play-state', /^running/);
+  }
+});
 
-const resume = require('../../src/assets/resume-source/resume.json');
-
-for (const mobile of [false, true]) {
-  describe(mobile ? 'Mobile site' : 'Desktop site', () => {
-    const toolbar = mobile ? 'mat-toolbar.mobile' : 'mat-toolbar.desktop';
-
-    beforeAll(async () => {
-      await devTools('Emulation.setDeviceMetricsOverride', {
-        width: mobile ? 390 : 1280, height: mobile ? 844 : 900, deviceScaleFactor: 1, mobile
-      });
-    });
-
-    afterAll(async () => {
-      await devTools('Emulation.clearDeviceMetricsOverride', {});
-    });
-
-    if (mobile) {
-      it('drops six social links into view and opens their labeled destinations', async () => {
-        await browser.get('/connect');
-        const links = $$('.mobile-version [role=link]');
-        const names = ['Yelp', 'Instagram', 'GitHub', 'LinkedIn', 'YouTube', 'Twitter'];
-        expect(await links.count()).toBe(names.length);
-        expect(await $('.desktop-version').isDisplayed()).toBe(false);
-        // Observe the real click handler's navigation before leaving the local test server.
-        await browser.executeScript(`
-          navigation.addEventListener('navigate', event => {
-            window.socialDestination = event.destination.url;
-            event.preventDefault();
-          });
-        `);
-        for (let i = 0; i < names.length; i++) {
-          const name = names[i];
-          const link = links.get(i);
-          expect(await link.getAttribute('aria-label')).toBe(name);
-          expect(await link.getCssValue('animation-name')).toContain('slide-down');
-          await browser.wait(async () => parseFloat(await link.getCssValue('top')) > 0, 6000);
-          await link.click();
-          expect(await browser.executeScript('return window.socialDestination')).toBe(
-            'http://' + name.toLowerCase() + '.juliansweatt.com/');
-        }
-      });
-    } else {
-      it('orbits the logo, reveals rings on hover, and pauses the hovered bubbles', async () => {
-        await browser.get('/connect');
-        expect(await $('.mobile-version').isDisplayed()).toBe(false);
-        const planets = $$('.planet');
-        expect(await planets.count()).toBe(6);
-        const first = planets.first();
-        const transform = await first.getCssValue('transform');
-        await browser.wait(async () => await first.getCssValue('transform') !== transform, 3000);
-        for (const planet of await planets.asElementFinders_()) {
-          expect(await planet.getCssValue('animation-iteration-count')).toContain('infinite');
-        }
-        // Compute coordinates immediately before dispatching because the target is moving.
-        async function hover(selector: string) {
-          const point = await browser.executeScript<{x: number, y: number}>(`
-            const r = document.querySelector(arguments[0]).getBoundingClientRect();
-            return {x: r.x + r.width / 2, y: r.y + r.height / 2};
-          `, selector);
-          await devTools('Input.dispatchMouseEvent', {type: 'mouseMoved', ...point});
-        }
-        // Let the introductory ripple finish before attributing ring visibility to hover.
-        await browser.wait(() => browser.executeScript<boolean>(`
-          return Array.from(document.querySelectorAll('[id^=orbit]')).every(ring =>
-            !ring.getAnimations().length && getComputedStyle(ring).borderTopColor === 'rgba(0, 0, 0, 0)');
-        `), 6500);
-        await hover('#center');
-        for (const planet of await planets.asElementFinders_()) {
-          expect(await planet.getCssValue('animation-play-state')).toBe('paused');
-        }
-        for (const ring of await $$('[id^=orbit]').asElementFinders_()) {
-          await browser.wait(async () => await ring.getCssValue('border-top-color') !== 'rgba(0, 0, 0, 0)', 3000);
-        }
-        const previous = await $('#css-theme-control').getAttribute('class');
-        await $('#center').click();
-        expect(await $('#css-theme-control').getAttribute('class')).not.toBe(previous);
-        await hover('#planet1');
-        expect(await first.getCssValue('animation-play-state')).toBe('paused');
-        for (let i = 1; i < 6; i++) {
-          expect((await planets.get(i).getCssValue('animation-play-state')).split(', ')[0]).toBe('running');
-        }
-      });
-    }
-
-    it('shows readable employment, expands education and employment, and links projects', async () => {
-      await browser.get('/resume');
-      expect(await $$('app-employment .company').first().getText()).toBeTruthy();
-      const detail = $$('app-employment .details').first();
-      expect(await detail.isDisplayed()).toBe(true);
-      expect((await detail.getText()).replace('chevron_right', '').trim()).toBeTruthy();
-      expect(await browser.executeScript(`
-        const r = arguments[0].getBoundingClientRect();
-        return r.width > 0 && r.left >= 0 && r.right <= innerWidth;
-      `, detail.getWebElement())).toBe(true);
-      for (const section of ['app-employment', 'app-education']) {
-        const cards = $$(section + ' mat-card');
-        const initial = await cards.count();
-        expect(initial).toBeGreaterThan(0);
-        await $(section + ' button.show').click();
-        expect(await cards.count()).toBeGreaterThan(initial);
-        await $(section + ' button.show').click();
-        expect(await cards.count()).toBe(initial);
-      }
-      for (const project of resume.projects.filter(p => p.important && p.link)) {
-        const link = $('app-projects a[href="' + project.link + '"]');
-        const chain = link.$('.portfolio_link');
-        expect(await chain.isDisplayed()).toBe(true);
-        // Capture the activated anchor at the end of click propagation, before Chrome opens a tab.
-        await browser.executeScript(`
-          window.projectDestination = null;
-          window.addEventListener('click', event => {
-            const anchor = event.target.closest('a');
-            if (anchor && !event.defaultPrevented) window.projectDestination = anchor.href;
-            event.preventDefault();
-          }, {once: true});
-        `);
-        await chain.click();
-        expect(await browser.executeScript('return window.projectDestination')).toBe(project.link);
-        expect(await link.getAttribute('target')).toBe('_blank');
-        expect(await link.element(by.xpath('../span[@class="name"]')).getText()).toBe(project.name);
-      }
-    });
-
-    it('renders different skill tile sizes and filters each color group independently', async () => {
-      await browser.get('/resume');
-      const tiles = $$('.gridTile');
-      const widths = await tiles.map(tile => tile.getCssValue('width'));
-      expect(new Set(widths).size).toBeGreaterThan(1);
-      const buttons = $$('.toggleButton');
-      const colors = await buttons.map(button => button.getCssValue('background-color'));
-      expect(colors.length).toBe(new Set(resume.skills.map(skill => skill.category)).size);
-      expect(new Set(colors).size).toBe(colors.length);
-      const skillNames = () => browser.executeScript<string[]>(`
-        return Array.from(document.querySelectorAll('.gridContent'), tile => tile.textContent.trim());
-      `);
-      const expectedNames = resume.skills.map(skill => skill.name).sort();
-      expect((await skillNames()).sort()).toEqual(expectedNames);
-      for (const button of await buttons.asElementFinders_()) {
-        const category = await button.getText();
-        const color = await button.getCssValue('background-color');
-        const sample = resume.skills.find(skill => skill.category === category);
-        const tile = element(by.xpath('//mat-grid-tile[.//div[normalize-space(.)="' + sample.name + '"]]'));
-        await browser.wait(async () => await tile.getCssValue('background-color') === color, 3000);
-        await button.click();
-        const remaining = resume.skills.filter(skill => skill.category !== category);
-        expect((await skillNames()).sort()).toEqual(remaining.map(skill => skill.name).sort());
-        await button.click();
-        expect((await skillNames()).sort()).toEqual(expectedNames);
-      }
-    });
-
-    it('updates the palette and dark mode in the same document', async () => {
-      await browser.get('/resume');
-      await browser.executeScript('localStorage.removeItem("theme")');
-      await browser.refresh();
-      await browser.executeScript('window.themeDocument = document');
-      const controls = $$(toolbar + ' theme-selector button');
-      const previous = await $(toolbar).getCssValue('background-color');
-      await controls.first().click();
-      await $$('.theme-dot').first().click();
-      expect(await $(toolbar).getCssValue('background-color')).not.toBe(previous);
-      expect(await $$('.mainCard').first().getAttribute('class')).toContain('dark');
-      const card = $$('app-employment mat-card').first();
-      const dark = await card.getCssValue('background-color');
-      await controls.last().click();
-      expect(await card.getCssValue('background-color')).not.toBe(dark);
-      await controls.last().click();
-      expect(await card.getCssValue('background-color')).toBe(dark);
-      expect(await browser.executeScript('return window.themeDocument === document')).toBe(true);
-      await browser.executeScript('localStorage.removeItem("theme")');
+test('drops the six mobile social links into view and opens their destinations', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto('/connect');
+  await expect(page.locator('.desktop-version')).toBeHidden();
+  const links = page.locator('.mobile-version [role=link]');
+  const names = ['Yelp', 'Instagram', 'GitHub', 'LinkedIn', 'YouTube', 'Twitter'];
+  await expect(links).toHaveCount(names.length);
+  // Intercept outbound navigation after the real click handler selects its destination.
+  await page.evaluate(() => {
+    (window as any).navigation.addEventListener('navigate', event => {
+      document.body.dataset.destination = event.destination.url;
+      event.preventDefault();
     });
   });
-}
+  for (const [i, name] of names.entries()) {
+    const link = links.nth(i);
+    await expect(link).toHaveAccessibleName(name);
+    await expect(link).toHaveCSS('animation-name', /slide-down/);
+    await expect.poll(() => link.evaluate(el => parseFloat(getComputedStyle(el).top))).toBeGreaterThan(0);
+    await link.click();
+    await expect(page.locator('body')).toHaveAttribute('data-destination', 'http://' + name.toLowerCase() + '.juliansweatt.com/');
+  }
+});
+
+test('shows readable employment, expands both histories and links projects', async ({ page }) => {
+  await page.goto('/resume');
+  await expect(page.locator('app-employment .company').first()).toHaveText(/\S/);
+  const detail = page.locator('app-employment .details').first();
+  await expect(detail).toBeVisible();
+  expect((await detail.innerText()).replace('chevron_right', '').trim()).toBeTruthy();
+  expect(await detail.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    const text = document.createRange();
+    text.selectNodeContents(el);
+    return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth &&
+      Array.from(text.getClientRects()).every(line => line.right <= rect.right + 1);
+  })).toBe(true);
+  for (const section of ['app-employment', 'app-education']) {
+    const cards = page.locator(section + ' mat-card');
+    const initial = await cards.count();
+    expect(initial).toBeGreaterThan(0);
+    const show = page.locator(section + ' button.show');
+    await show.click();
+    await expect.poll(() => cards.count()).toBeGreaterThan(initial);
+    await show.click();
+    await expect(cards).toHaveCount(initial);
+  }
+  await page.context().route(url => resume.projects.some(project => project.link === url.href),
+    route => route.fulfill({ body: 'Project' }));
+  for (const project of resume.projects.filter(p => p.important && p.link)) {
+    const title = page.locator('app-projects mat-card-title').filter({ has: page.getByText(project.name, { exact: true }) });
+    const link = title.locator('a');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('href', project.link);
+    const popup = page.waitForEvent('popup');
+    await link.locator('.portfolio_link').click();
+    const opened = await popup;
+    await expect(opened).toHaveURL(project.link);
+    await opened.close();
+  }
+});
+
+test('sizes skills and filters each color group independently', async ({ page }) => {
+  await page.goto('/resume');
+  const tiles = page.locator('.gridTile');
+  await expect(tiles).toHaveCount(resume.skills.length);
+  expect(new Set(await tiles.evaluateAll(els => els.map(el => getComputedStyle(el).width))).size).toBeGreaterThan(1);
+  const buttons = page.locator('.toggleButton');
+  const colors = await buttons.evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor));
+  expect(colors.length).toBe(new Set(resume.skills.map(skill => skill.category)).size);
+  expect(new Set(colors).size).toBe(colors.length);
+  const names = async () => (await page.locator('.gridContent').allTextContents()).map(s => s.trim()).sort();
+  const allNames = resume.skills.map(skill => skill.name).sort();
+  expect(await names()).toEqual(allNames);
+  for (const button of await buttons.all()) {
+    const category = (await button.innerText()).trim();
+    const sample = resume.skills.find(skill => skill.category === category)!;
+    const tile = tiles.filter({ has: page.getByText(sample.name, { exact: true }) });
+    await expect(tile.first()).toHaveCSS('background-color', await button.evaluate(el => getComputedStyle(el).backgroundColor));
+    await button.click();
+    await expect.poll(names).toEqual(resume.skills.filter(skill => skill.category !== category).map(skill => skill.name).sort());
+    await button.click();
+    await expect.poll(names).toEqual(allNames);
+  }
+});
+
+test('changes palette and dark mode in the same document', async ({ page, isMobile }) => {
+  await page.goto('/resume');
+  await page.evaluate(() => { document.body.dataset.original = 'true'; });
+  const toolbar = page.locator(isMobile ? 'mat-toolbar.mobile' : 'mat-toolbar.desktop');
+  const controls = toolbar.locator('theme-selector button');
+  const previous = await toolbar.evaluate(el => getComputedStyle(el).backgroundColor);
+  await controls.first().click();
+  await page.locator('.theme-dot').first().click();
+  await expect(toolbar).not.toHaveCSS('background-color', previous);
+  await expect(page.locator('.mainCard').first()).toHaveClass(/dark/);
+  const card = page.locator('app-employment mat-card').first();
+  await expect(card.locator('mat-card-title')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  const dark = await card.evaluate(el => getComputedStyle(el).backgroundColor);
+  await controls.last().click();
+  await expect(card).not.toHaveCSS('background-color', dark);
+  await controls.last().click();
+  await expect(card).toHaveCSS('background-color', dark);
+  await expect(page.locator('body')).toHaveAttribute('data-original', 'true');
+});

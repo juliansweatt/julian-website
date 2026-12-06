@@ -6,13 +6,12 @@ The Angular app lives in `src/app/`. Both `/home` and `/connect` render the Conn
 
 ## Local development and build
 
-Use Node.js 24 to match GitHub Actions. Run these commands from the repository root.
+Use the Node.js 24 patch in `.nvmrc` to match GitHub Actions. Run these commands from the repository root.
 
 - `npm ci` installs the dependencies pinned in `package-lock.json`.
-- `export NODE_OPTIONS=--openssl-legacy-provider` enables hashing support for Webpack 4. Set it in the shell used for development, builds, and tests.
 - `npm start` serves the app at `http://localhost:4200`.
 - `npm run build` creates the production site in `dist/Julian/`.
-- `npm run lint` checks TypeScript and Angular conventions with TSLint and Codelyzer.
+- `npm run lint` checks TypeScript and Angular conventions with ESLint and Angular ESLint.
 
 ## Coding style and naming
 
@@ -20,9 +19,9 @@ Use two-space indentation, single quotes, and semicolons in TypeScript. Use Pasc
 
 ## Testing
 
-Place Jasmine unit tests in `*.spec.ts` files beside the code they exercise. Run them once with Karma using `npm test -- --watch=false --browsers=ChromeHeadless`. Both Firebase workflows run the unit and end-to-end suites before deployment.
+Place Vitest unit tests in `*.spec.ts` files beside the code they exercise. Run them once using `npm test -- --watch=false`. Both Firebase workflows run the unit and end-to-end suites before deployment.
 
-Put browser scenarios in `e2e/src/*.e2e-spec.ts`. Install Chrome and a matching ChromeDriver on your PATH (or set `CHROMEDRIVER` to its absolute path). Run `npm run e2e` to exercise the site with Protractor in headless Chrome. The repository specifies no minimum coverage percentage.
+Put browser scenarios in `e2e/src/*.e2e-spec.ts`. Install Google Chrome and run `npm run e2e` to exercise the desktop and mobile layouts with Playwright. The repository specifies no minimum coverage percentage.
 
 ## Git workflow
 

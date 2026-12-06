@@ -1,66 +1,67 @@
-@import 'src/resume-theme';
+@use '@angular/material' as mat;
+
 
 .all{
     background:rgba($color: black, $alpha: 0.1); // todo, this should mirror the actual angular mat background
 }
 
 .red,
-.mat-flat-button.red{
-    background-color: mat-color($red);
+.toggleButton.red{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-red-palette, 300);
     color: white;
 }
-.mat-flat-button.redInactive{
-    background-color: mat-color($red, 100);
+.toggleButton.redInactive{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-red-palette, 100);
     color: black;
 }
 
 .orange,
-.mat-flat-button.orange{
-    background-color: mat-color($orange);
+.toggleButton.orange{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-orange-palette, 300);
     color: white;
 }
-.mat-flat-button.orangeInactive{
-    background-color: mat-color($orange, 100);
+.toggleButton.orangeInactive{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-orange-palette, 100);
     color: black;
 }
 
 .yellow,
-.mat-flat-button.yellow{
-    background-color: mat-color($yellow);
+.toggleButton.yellow{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-yellow-palette, 500);
     color: white;
 }
-.mat-flat-button.yellowInactive{
-    background-color: mat-color($yellow, 100);
+.toggleButton.yellowInactive{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-yellow-palette, 100);
     color: black;
 }
 
 .green,
-.mat-flat-button.green{
-    background-color: mat-color($green);
+.toggleButton.green{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-green-palette, 300);
     color: white;
 }
-.mat-flat-button.greenInactive{
-    background-color: mat-color($green, 100);
+.toggleButton.greenInactive{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-green-palette, 100);
     color: black;
 }
 
 .blue,
-.mat-flat-button.blue{
-    background-color: mat-color($blue);
+.toggleButton.blue{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-blue-palette, 300);
     color: white;
 }
-.mat-flat-button.blueInactive{
-    background-color: mat-color($blue, 100);
+.toggleButton.blueInactive{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-blue-palette, 100);
     color: black;
 }
 
 .purple,
-.mat-flat-button.purple{
-    background-color: mat-color($purple);
+.toggleButton.purple{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-purple-palette, 300);
     color: white;
 }
-.mat-flat-button.purpleInactive{
-    background-color: mat-color($purple, 100);
+.toggleButton.purpleInactive{
+    background-color: mat.m2-get-color-from-palette(mat.$m2-purple-palette, 100);
     color: black;
 }
 
@@ -103,4 +104,12 @@ div.toggleBar{
 .gridContent{
     padding-left: 5px;
     padding-right: 5px;
+}
+/* Material's previous header reserved 32px for its leading text wrapper. */
+mat-card-header.mat-mdc-card-header {
+  padding: 0;
+}
+
+.toggleBar {
+  transform: translateX(32px);
 }

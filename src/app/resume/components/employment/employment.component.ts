@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { date, location } from 'src/app/resume/resume.component';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { date, location } from '../../resume.component';
 import { JsonImportService } from '../../services/json-import.service';
 
 class job
@@ -26,6 +26,8 @@ class job
 }
 
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-employment',
   templateUrl: './employment.component.html',
   styleUrls: ['./employment.component.css']
