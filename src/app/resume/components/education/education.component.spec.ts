@@ -1,4 +1,6 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ResumeModule } from '../../resume.module';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed, async } from '@angular/core/testing';
 
 import { EducationComponent } from './education.component';
 
@@ -6,9 +8,9 @@ describe('EducationComponent', () => {
   let component: EducationComponent;
   let fixture: ComponentFixture<EducationComponent>;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ EducationComponent ]
+      imports: [ResumeModule, HttpClientTestingModule]
     })
     .compileComponents();
   }));
