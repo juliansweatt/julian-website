@@ -4,9 +4,12 @@
           <span class="company">{{job.employer}}</span>&nbsp;
           <span class="jobTitle">{{job.jobTitle}}</span> <br/>
           <span class="dateRange">{{job.startDate}} - <span *ngIf="job.endDate; else pastEmployer">{{job.endDate}}</span><ng-template #pastEmployer>Current</ng-template></span> | <span class="location">{{job.location}}</span>
+          <p *ngIf="job.focus" class="job-focus">
+            <strong>Focus</strong>
+            <span class="job-focus-text">{{ job.focus }}</span>
+          </p>
       </mat-card-title>
       <mat-card-content>
-        <p *ngIf="job.focus" class="job-focus">{{ job.focus }}</p>
         <ul class="resume-details">
           <ng-container *ngFor="let detail of job.details">
             <li class="details" *ngIf="!detail.extra || job.showExtraDetails">

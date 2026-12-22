@@ -76,7 +76,9 @@ test('shows readable employment, expands both histories and links projects', asy
   const extra = aws.getByText('disconnect-on-session-timeout', { exact: true });
   const ipv6 = aws.getByText('Designed and implemented IPv6 firewall', { exact: false });
   const expand = aws.getByRole('button', { name: 'View more details for Amazon Web Services' });
-  await expect(aws.locator('.job-focus')).toHaveText('AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access');
+  const focus = aws.locator('mat-card-title .job-focus');
+  await expect(focus.getByText('Focus', { exact: true })).toBeVisible();
+  await expect(focus.locator('.job-focus-text')).toHaveText('AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access');
   await expect(awsDetails).toHaveCount(5);
   await expect(awsDetails.first()).toContainText('Invented a patented cross-region autoscaling system that automatically redistributed workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.');
   await expect(awsDetails.first().locator('cite')).toHaveText('U.S. Patent 12,596,593 B1');

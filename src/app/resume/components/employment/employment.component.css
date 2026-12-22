@@ -27,9 +27,16 @@ mat-card-title
 }
 
 .job-focus {
-    margin: 4px 0;
-    color: var(--mat-sys-on-surface-variant);
-    font-weight: 500;
+    margin: 8px 0 0;
+    border-inline-start: 2px solid var(--mat-sys-secondary);
+    padding-inline-start: 8px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.job-focus strong {
+    display: block;
+    color: var(--mat-sys-secondary);
 }
 
 .resume-details .details {
