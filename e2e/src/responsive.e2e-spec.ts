@@ -80,7 +80,7 @@ test('shows readable employment, expands both histories and links projects', asy
   await expect(focus).toHaveText('AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access');
   await expect(focus).toHaveCSS('font-style', 'italic');
   await expect(awsDetails).toHaveCount(5);
-  await expect(awsDetails.first()).toContainText('Invented a patented cross-region autoscaling system that automatically redistributed workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.');
+  await expect(awsDetails.first()).toContainText('Invented a patented cross-region autoscaling system that automatically distributes workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.');
   await expect(awsDetails.first().locator('cite')).toHaveText('U.S. Patent 12,596,593 B1');
   await expect(awsDetails.first().locator('cite')).toHaveCSS('font-style', 'italic');
   expect(await awsDetails.first().evaluate(el => {

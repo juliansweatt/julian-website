@@ -68,7 +68,7 @@
             "focus": "AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access",
             "details": [
                 {
-                    "text": "Invented a patented cross-region autoscaling system that automatically redistributed workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.",
+                    "text": "Invented a patented cross-region autoscaling system that automatically distributes workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.",
                     "citation": "U.S. Patent 12,596,593 B1",
                     "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12596593"
                 },
