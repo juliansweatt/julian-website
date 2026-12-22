@@ -22,8 +22,10 @@ class job
     this.endDate=endDate;
     this.jobTitle=jobTitle;
     this.location=location;
-    this.details = details.map(detail => typeof detail === 'string' ? { text: detail } : detail);
-    this.hasExtraDetails = this.details.some(detail => detail.extra);
+    const normalizedDetails = details.map(detail => typeof detail === 'string' ? { text: detail } : detail);
+    const extraDetails = normalizedDetails.filter(detail => detail.extra);
+    this.details = [...normalizedDetails.filter(detail => !detail.extra), ...extraDetails];
+    this.hasExtraDetails = extraDetails.length > 0;
     this.important=important;
   }
 }

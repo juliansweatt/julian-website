@@ -26,6 +26,23 @@ mat-card-title
     font-weight: bold;
 }
 
+.detail-reference {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-inline-start: 4px;
+    vertical-align: middle;
+    color: inherit;
+}
+
+.detail-reference mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
 [mat-icon-button].show,
 [mat-icon-button].show-details
 {

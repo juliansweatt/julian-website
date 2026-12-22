@@ -68,22 +68,22 @@
             "details": [
                 "Designed and developed cloud software across AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access.",
                 {
-                    "text": "As a founding engineer on an internal deployment and hosting platform, invented a cross-region autoscaling system that automatically redistributes serverless workloads based on latency, cost, and availability goals. The system was successfully used to host Amazon retail traffic for Prime Day 2023 and onwards. U.S. Patent 12,596,593 B1",
+                    "text": "As a founding engineer on an internal deployment and hosting platform, invented a patented cross-region autoscaling system that automatically redistributed serverless workloads based on latency, cost, and availability goals. The system was successfully used to host Amazon retail traffic for Prime Day 2023 and onwards. U.S. Patent 12,596,593 B1",
                     "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12596593"
                 },
-                "Owned the AWS Client VPN dataplane for a service supporting 43k+ customers, managed the work of five engineers.",
-                "Prototyped and led delivery of Linux kernel encryption offload for AWS Client VPN, increasing measured peak throughput 4–8× and reducing CPU usage 63% for the same traffic volume.",
+                "Owned the AWS Client VPN dataplane for a service supporting 43k+ customers and managed the work of five engineers.",
+                "Prototyped and led delivery of Linux kernel encryption offload for AWS Client VPN, increasing measured peak throughput 4–8× and reducing CPU usage by 63% for the same traffic volume.",
                 {
                     "text": "Designed AWS Client VPN’s Transit Gateway dataplane integration and led three engineers through launch.",
                     "link": "https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-client-vpn-native-aws-transit-gateway-attachment/"
                 },
                 {
-                    "text": "Built a security feature requiring users to reauthenticate when VPN sessions expire. By December 2026, ~37% of AWS Client VPN endpoints had adopted the feature. The release also cut reconnection downtime from 2 minutes to under 5 seconds.",
+                    "text": "Built the `disconnect-on-session-timeout` flag, a security feature that required users to re-authenticate when VPN sessions expired. The flag reached 37% adoption by December 2026 and cut reconnection downtime from 2 minutes to under 5 seconds.",
                     "link": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-max-duration.html",
                     "extra": true
                 },
                 {
-                    "text": "Designed and implemented IPv6 firewall and authorization controls in Python and C for AWS Client VPN’s dual-stack launch. The firewall shipped on schedule with zero penetration-test findings and zero customer-reported issues after launch.",
+                    "text": "Designed and implemented IPv6 firewall and authorization controls in Python and C for AWS Client VPN’s IPv6 support launch. The firewall shipped on schedule with zero penetration-test findings and zero customer-reported issues after launch.",
                     "link": "https://aws.amazon.com/about-aws/whats-new/2025/08/aws-client-vpn-connectivity-ipv6-resources/"
                 },
                 {
@@ -91,7 +91,7 @@
                     "extra": true
                 },
                 {
-                    "text": "Helped launch AWS Wavelength by contributing to its continuous latency and availability monitoring service. Designed and built tools to make use of smaller AWS Regions easier — such as APIs which used >5 million real-time network measurements to recommend the lowest-latency AWS Region or Local Zone to end users.",
+                    "text": "Helped launch AWS Wavelength by contributing to its continuous latency and availability monitoring service. Designed and built tools to make the use of smaller AWS Regions easier — such as APIs which used >5 million real-time network measurements to recommend the lowest-latency AWS Region or Local Zone to end users.",
                     "link": "https://aws.amazon.com/blogs/aws/aws-wavelength-zones-are-now-open-in-boston-san-francisco/",
                     "extra": true
                 },

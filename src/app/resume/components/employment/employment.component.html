@@ -10,8 +10,16 @@
           <ng-container *ngFor="let detail of job.details">
             <li class="details" *ngIf="!detail.extra || job.showExtraDetails">
               <mat-icon>chevron_right</mat-icon>
-              <a *ngIf="detail.link; else plainDetail" [href]="detail.link" target="_blank" rel="noopener noreferrer">{{detail.text}}</a>
-              <ng-template #plainDetail>{{detail.text}}</ng-template>
+              <span>
+                <ng-container *ngFor="let part of detail.text.split('`'); let isCode = odd">
+                  <code *ngIf="isCode; else prose">{{ part }}</code>
+                  <ng-template #prose>{{ part }}</ng-template>
+                </ng-container>
+                <a *ngIf="detail.link" class="detail-reference" [href]="detail.link"
+                  target="_blank" rel="noopener noreferrer" aria-label="Open reference" matTooltip="Open reference">
+                  <mat-icon>link</mat-icon>
+                </a>
+              </span>
             </li>
           </ng-container>
         </ul>
