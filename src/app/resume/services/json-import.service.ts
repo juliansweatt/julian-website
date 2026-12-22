@@ -31,6 +31,7 @@ interface JsonEducation {
 
 export interface EmploymentDetail {
 	text: string;
+	citation?: string;
 	link?: string;
 	extra?: boolean;
 }

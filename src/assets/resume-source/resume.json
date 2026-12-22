@@ -68,10 +68,10 @@
             "details": [
                 "Designed and developed cloud software across AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access.",
                 {
-                    "text": "As a founding engineer on an internal deployment and hosting platform, invented a patented cross-region autoscaling system that automatically redistributed serverless workloads based on latency, cost, and availability goals. The system was successfully used to host Amazon retail traffic for Prime Day 2023 and onwards. U.S. Patent 12,596,593 B1",
+                    "text": "As a founding engineer on an internal deployment and hosting platform, invented a patented cross-region autoscaling system that automatically redistributed serverless workloads based on latency, cost, and availability goals. The system was successfully used to host Amazon retail traffic for Prime Day 2023 and onwards.",
+                    "citation": "U.S. Patent 12,596,593 B1",
                     "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12596593"
                 },
-                "Owned the AWS Client VPN dataplane for a service supporting 43k+ customers and managed the work of five engineers.",
                 "Prototyped and led delivery of Linux kernel encryption offload for AWS Client VPN, increasing measured peak throughput 4–8× and reducing CPU usage by 63% for the same traffic volume.",
                 {
                     "text": "Designed AWS Client VPN’s Transit Gateway dataplane integration and led three engineers through launch.",

@@ -76,7 +76,7 @@ test('shows readable employment, expands both histories and links projects', asy
   const extra = aws.getByText('disconnect-on-session-timeout', { exact: true });
   const ipv6 = aws.getByText('Designed and implemented IPv6 firewall', { exact: false });
   const expand = aws.getByRole('button', { name: 'View more details for Amazon Web Services' });
-  await expect(awsDetails).toHaveCount(7);
+  await expect(awsDetails).toHaveCount(6);
   await expect(ipv6).toBeVisible();
   await expect(extra).toHaveCount(0);
   await expect(expand).toHaveAttribute('aria-expanded', 'false');
@@ -85,11 +85,11 @@ test('shows readable employment, expands both histories and links projects', asy
   await expect(patentLink).toHaveAttribute('href', /downloadPdf\/12596593$/);
   await expect(patentLink.locator('mat-icon')).toHaveText('link');
   await expand.click();
-  await expect(awsDetails).toHaveCount(10);
-  expect((await awsDetails.allTextContents()).slice(0, 7)).toEqual(primaryBullets);
-  await expect(awsDetails.nth(7).locator('code')).toHaveText('disconnect-on-session-timeout');
-  await expect(awsDetails.nth(8)).toContainText('Built AI workflows');
-  await expect(awsDetails.nth(9)).toContainText('Helped launch AWS Wavelength');
+  await expect(awsDetails).toHaveCount(9);
+  expect((await awsDetails.allTextContents()).slice(0, 6)).toEqual(primaryBullets);
+  await expect(awsDetails.nth(6).locator('code')).toHaveText('disconnect-on-session-timeout');
+  await expect(awsDetails.nth(7)).toContainText('Built AI workflows');
+  await expect(awsDetails.nth(8)).toContainText('Helped launch AWS Wavelength');
   const collapse = aws.getByRole('button', { name: 'View fewer details for Amazon Web Services' });
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await collapse.click();
