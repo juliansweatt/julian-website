@@ -78,17 +78,19 @@ test('shows readable employment, expands both histories and links projects', asy
   const expand = aws.getByRole('button', { name: 'View more details for Amazon Web Services' });
   await expect(aws.locator('.job-focus')).toHaveText('AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access');
   await expect(awsDetails).toHaveCount(5);
-  await expect(awsDetails.first()).toContainText('Invented a patented cross-region autoscaling system that automatically redistributed workloads');
+  await expect(awsDetails.first()).toContainText('Invented a patented cross-region autoscaling system that automatically redistributed workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.');
+  await expect(awsDetails.first().locator('cite')).toHaveText('U.S. Patent 12,596,593 B1');
   await expect(awsDetails.first().locator('cite')).toHaveCSS('font-style', 'italic');
   expect(await awsDetails.first().evaluate(el => {
     const [chevron, copy] = Array.from(el.children, child => child.getBoundingClientRect());
     return Math.abs(chevron.top - copy.top);
   })).toBeLessThan(1);
-  await expect(awsDetails.nth(1)).toContainText('led a team of three engineers through implementation and launch');
-  await expect(awsDetails.last()).toContainText('Led delivery of Linux kernel encryption offload');
-  await expect(awsDetails.last()).toContainText('4–8× and reducing CPU usage by 63%');
+  await expect(awsDetails.nth(1)).toContainText("Designed the data plane components of AWS Client VPN's integration with AWS Transit Gateway and led a team of three engineers through implementation and launch.");
+  await expect(awsDetails.last()).toContainText('Led delivery of Linux kernel encryption offload for AWS Client VPN, increasing measured peak throughput 4–8× and reducing CPU usage by 63% for the same traffic volume.');
   await expect(ipv6).toBeVisible();
-  await expect(ipv6).toContainText('AWS Client VPN’s IPv6 support launch');
+  await expect(ipv6).toContainText('Designed and implemented IPv6 firewall and authorization controls in Python and C for AWS Client VPN’s IPv6 support launch.');
+  await expect(aws).not.toContainText('The firewall shipped on schedule');
+  await expect(aws).not.toContainText('Designed and developed cloud software across');
   await expect(extra).toHaveCount(0);
   await expect(expand).toHaveAttribute('aria-expanded', 'false');
   const primaryBullets = await awsDetails.allTextContents();
