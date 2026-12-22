@@ -3,11 +3,8 @@
       <mat-card-title>
           <span class="company">{{job.employer}}</span>&nbsp;
           <span class="jobTitle">{{job.jobTitle}}</span> <br/>
+          <p *ngIf="job.focus" class="job-focus">{{ job.focus }}</p>
           <span class="dateRange">{{job.startDate}} - <span *ngIf="job.endDate; else pastEmployer">{{job.endDate}}</span><ng-template #pastEmployer>Current</ng-template></span> | <span class="location">{{job.location}}</span>
-          <p *ngIf="job.focus" class="job-focus">
-            <strong>Focus</strong>
-            <span class="job-focus-text">{{ job.focus }}</span>
-          </p>
       </mat-card-title>
       <mat-card-content>
         <ul class="resume-details">
