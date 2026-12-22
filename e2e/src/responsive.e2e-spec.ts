@@ -71,6 +71,47 @@ test('shows readable employment, expands both histories and links projects', asy
     return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth &&
       Array.from(text.getClientRects()).every(line => line.right <= rect.right + 1);
   })).toBe(true);
+  const aws = page.locator('app-employment mat-card').filter({ hasText: 'Amazon Web Services' });
+  const awsDetails = aws.locator('.details');
+  const extra = aws.getByText('disconnect-on-session-timeout', { exact: true });
+  const ipv6 = aws.getByText('Designed and implemented IPv6 firewall', { exact: false });
+  const expand = aws.getByRole('button', { name: 'View more details for Amazon Web Services' });
+  const focus = aws.locator('mat-card-title .job-focus');
+  await expect(focus).toHaveText('AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access');
+  await expect(focus).toHaveCSS('font-style', 'italic');
+  await expect(awsDetails).toHaveCount(5);
+  await expect(awsDetails.first()).toContainText('Invented a patented cross-region autoscaling system that automatically distributes workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.');
+  await expect(awsDetails.first().locator('cite')).toHaveText('U.S. Patent 12,596,593 B1');
+  await expect(awsDetails.first().locator('cite')).toHaveCSS('font-style', 'italic');
+  expect(await awsDetails.first().evaluate(el => {
+    const [chevron, copy] = Array.from(el.children, child => child.getBoundingClientRect());
+    return Math.abs(chevron.top - copy.top);
+  })).toBeLessThan(1);
+  await expect(awsDetails.nth(1)).toContainText("Designed the data plane components of AWS Client VPN's integration with AWS Transit Gateway and led a team of three engineers through implementation and launch.");
+  await expect(awsDetails.last()).toContainText('Led delivery of Linux kernel encryption offload for AWS Client VPN, increasing measured peak throughput 4–8× and reducing CPU usage by 63% for the same traffic volume.');
+  await expect(ipv6).toBeVisible();
+  await expect(ipv6).toContainText('Designed and implemented IPv6 firewall and authorization controls in Python and C for AWS Client VPN’s IPv6 support launch.');
+  await expect(aws).not.toContainText('The firewall shipped on schedule');
+  await expect(aws).not.toContainText('Designed and developed cloud software across');
+  await expect(extra).toHaveCount(0);
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  const primaryBullets = await awsDetails.allTextContents();
+  const patentLink = awsDetails.first().getByRole('link', { name: 'Open reference' });
+  await expect(patentLink).toHaveAttribute('href', /downloadPdf\/12596593$/);
+  await expect(patentLink.locator('mat-icon')).toHaveText('link');
+  await expect(patentLink.getByText('Ref', { exact: true })).toBeVisible();
+  await expand.click();
+  await expect(awsDetails).toHaveCount(8);
+  expect((await awsDetails.allTextContents()).slice(0, 5)).toEqual(primaryBullets);
+  await expect(awsDetails.nth(5).locator('code')).toHaveText('disconnect-on-session-timeout');
+  await expect(awsDetails.nth(5)).toContainText('re-authenticate when VPN sessions expired and reached 37% adoption by December 2026. The feature also cut reconnection downtime from 2 minutes to under 5 seconds.');
+  await expect(awsDetails.nth(6)).toContainText('Built AI workflows');
+  await expect(awsDetails.nth(7)).toContainText('Helped launch AWS Wavelength');
+  await expect(awsDetails.nth(7)).toContainText('make the use of smaller AWS Regions easier');
+  const collapse = aws.getByRole('button', { name: 'View fewer details for Amazon Web Services' });
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await collapse.click();
+  await expect(extra).toHaveCount(0);
   for (const section of ['app-employment', 'app-education']) {
     const cards = page.locator(section + ' mat-card');
     const initial = await cards.count();

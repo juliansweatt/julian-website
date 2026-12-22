@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { date, location } from '../../resume.component';
-import { JsonImportService } from '../../services/json-import.service';
+import { EmploymentDetail, JsonImportService } from '../../services/json-import.service';
 
 class job
 {
@@ -9,18 +9,24 @@ class job
   endDate: date;
   jobTitle: string;
   location: location;
-  details: Array<string>;
+  details: Array<EmploymentDetail>;
+  hasExtraDetails: boolean;
+  showExtraDetails = false;
   important: boolean;
 
   constructor(employer: string, startDate:date, endDate:date, jobTitle:string, 
-    location: location, details: Array<string> = new Array(), important:boolean = true)
+    location: location, details: Array<string | EmploymentDetail> = new Array(), important:boolean = true,
+    public focus?: string)
   {
     this.employer= employer;
     this.startDate=startDate;
     this.endDate=endDate;
     this.jobTitle=jobTitle;
     this.location=location;
-    this.details=details;
+    const normalizedDetails = details.map(detail => typeof detail === 'string' ? { text: detail } : detail);
+    const extraDetails = normalizedDetails.filter(detail => detail.extra);
+    this.details = [...normalizedDetails.filter(detail => !detail.extra), ...extraDetails];
+    this.hasExtraDetails = extraDetails.length > 0;
     this.important=important;
   }
 }
@@ -56,7 +62,7 @@ export class EmploymentComponent implements OnInit {
           let businessLocation = new location(employmentInstance.location.city, employmentInstance.location.zipCode, employmentInstance.location.state, employmentInstance.location.country);
 
           // Push to Display
-          this.employmentHistory.push(new job(employmentInstance.employer, startDate, endDate, employmentInstance.jobTitle, businessLocation, employmentInstance.details, employmentInstance.important));
+          this.employmentHistory.push(new job(employmentInstance.employer, startDate, endDate, employmentInstance.jobTitle, businessLocation, employmentInstance.details, employmentInstance.important, employmentInstance.focus));
         }
       }
     })

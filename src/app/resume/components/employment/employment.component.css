@@ -26,7 +26,41 @@ mat-card-title
     font-weight: bold;
 }
 
-[mat-icon-button].show
+.job-focus {
+    margin: 2px 0 4px;
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.875rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.resume-details .details {
+    align-items: flex-start;
+    line-height: 1.5;
+}
+
+.detail-reference {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 24px;
+    margin-inline-start: 4px;
+    vertical-align: middle;
+    color: var(--mat-sys-secondary);
+    font-size: 0.875em;
+    font-weight: 600;
+}
+
+.detail-reference mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+[mat-icon-button].show,
+[mat-icon-button].show-details
 {
     display: flex;
     justify-content: center;

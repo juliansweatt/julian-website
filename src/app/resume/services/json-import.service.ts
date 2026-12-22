@@ -14,16 +14,6 @@ interface JsonResume {
 
 interface JsonEducation {
 	institution: string;
-	startDate: {
-		month: number;
-		day: number;
-		year: number;
-	};
-	endDate: {
-		month: number;
-		day: number;
-		year: number;
-	};
 	degree: string;
 	minor: string;
 	gpa: number;
@@ -37,6 +27,13 @@ interface JsonEducation {
 	graduated: boolean;
 	graduatedWith: string;
 	important: boolean;
+}
+
+export interface EmploymentDetail {
+	text: string;
+	citation?: string;
+	link?: string;
+	extra?: boolean;
 }
 
 interface JsonEmployment {
@@ -58,7 +55,8 @@ interface JsonEmployment {
 		state: string;
 		country: string;
 	};
-	details: Array<string>;
+	details: Array<string | EmploymentDetail>;
+	focus?: string;
 	important: boolean;
 }
 
