@@ -65,26 +65,30 @@
                 "state": "CA",
                 "country": null
             },
+            "focus": "AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access",
             "details": [
-                "Designed and developed cloud software across AWS Wavelength, AWS EC2 Core, AWS Client VPN, and AWS Verified Access.",
                 {
-                    "text": "As a founding engineer on an internal deployment and hosting platform, invented a patented cross-region autoscaling system that automatically redistributed serverless workloads based on latency, cost, and availability goals. The system was successfully used to host Amazon retail traffic for Prime Day 2023 and onwards.",
+                    "text": "Invented a patented cross-region autoscaling system that automatically redistributed workloads based on latency, cost, and availability, which is used to host Amazon retail traffic.",
                     "citation": "U.S. Patent 12,596,593 B1",
                     "link": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12596593"
                 },
-                "Prototyped and led delivery of Linux kernel encryption offload for AWS Client VPN, increasing measured peak throughput 4–8× and reducing CPU usage by 63% for the same traffic volume.",
                 {
-                    "text": "Designed AWS Client VPN’s Transit Gateway dataplane integration and led three engineers through launch.",
+                    "text": "Designed the data plane components of AWS Client VPN's integration with AWS Transit Gateway and led a team of three engineers through implementation and launch.",
                     "link": "https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-client-vpn-native-aws-transit-gateway-attachment/"
                 },
+                {
+                    "text": "Designed and implemented IPv6 firewall and authorization controls in Python and C for AWS Client VPN’s IPv6 support launch.",
+                    "link": "https://aws.amazon.com/about-aws/whats-new/2025/08/aws-client-vpn-connectivity-ipv6-resources/"
+                },
+                {
+                    "text": "Served as Global Board Tech Lead for Amazon’s LGBTQ+ employee-led group, Glamazon. Built and maintained its internal website, managed access and collaboration tools, and supported chapter leaders with technical needs and QuickSight survey reporting. Mentored fulfillment-center employees who earned software engineering offers at Amazon.",
+                    "link": "https://www.aboutamazon.com/news/tag/glamazon"
+                },
+                "Led delivery of Linux kernel encryption offload for AWS Client VPN, increasing measured peak throughput 4–8× and reducing CPU usage by 63% for the same traffic volume.",
                 {
                     "text": "Built the `disconnect-on-session-timeout` flag, a security feature that required users to re-authenticate when VPN sessions expired and reached 37% adoption by December 2026. The feature also cut reconnection downtime from 2 minutes to under 5 seconds.",
                     "link": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-max-duration.html",
                     "extra": true
-                },
-                {
-                    "text": "Designed and implemented IPv6 firewall and authorization controls in Python and C for AWS Client VPN’s IPv6 support launch. The firewall shipped on schedule with zero penetration-test findings and zero customer-reported issues after launch.",
-                    "link": "https://aws.amazon.com/about-aws/whats-new/2025/08/aws-client-vpn-connectivity-ipv6-resources/"
                 },
                 {
                     "text": "Built AI workflows for AWS Client VPN covering launch readiness, incident reviews, project reporting and sprint planning, deployment forecasting, and code-review checks. Added guardrails that reserved emergency production access for humans and cut launch-readiness review prep from 3 days to 1 by automating the auditing of >500 alarms.",
@@ -94,10 +98,6 @@
                     "text": "Helped launch AWS Wavelength by contributing to its continuous latency and availability monitoring service. Designed and built tools to make the use of smaller AWS Regions easier — such as APIs which used >5 million real-time network measurements to recommend the lowest-latency AWS Region or Local Zone to end users.",
                     "link": "https://aws.amazon.com/blogs/aws/aws-wavelength-zones-are-now-open-in-boston-san-francisco/",
                     "extra": true
-                },
-                {
-                    "text": "Served as Global Board Tech Lead for Amazon’s LGBTQ+ employee-led group, Glamazon. Built and maintained its internal website, managed access and collaboration tools, and supported chapter leaders with technical needs and QuickSight survey reporting. Mentored fulfillment-center employees who earned software engineering offers at Amazon.",
-                    "link": "https://www.aboutamazon.com/news/tag/glamazon"
                 }
             ],
             "important": true

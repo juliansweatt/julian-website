@@ -15,7 +15,8 @@ class job
   important: boolean;
 
   constructor(employer: string, startDate:date, endDate:date, jobTitle:string, 
-    location: location, details: Array<string | EmploymentDetail> = new Array(), important:boolean = true)
+    location: location, details: Array<string | EmploymentDetail> = new Array(), important:boolean = true,
+    public focus?: string)
   {
     this.employer= employer;
     this.startDate=startDate;
@@ -61,7 +62,7 @@ export class EmploymentComponent implements OnInit {
           let businessLocation = new location(employmentInstance.location.city, employmentInstance.location.zipCode, employmentInstance.location.state, employmentInstance.location.country);
 
           // Push to Display
-          this.employmentHistory.push(new job(employmentInstance.employer, startDate, endDate, employmentInstance.jobTitle, businessLocation, employmentInstance.details, employmentInstance.important));
+          this.employmentHistory.push(new job(employmentInstance.employer, startDate, endDate, employmentInstance.jobTitle, businessLocation, employmentInstance.details, employmentInstance.important, employmentInstance.focus));
         }
       }
     })

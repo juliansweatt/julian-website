@@ -56,6 +56,7 @@ interface JsonEmployment {
 		country: string;
 	};
 	details: Array<string | EmploymentDetail>;
+	focus?: string;
 	important: boolean;
 }
 

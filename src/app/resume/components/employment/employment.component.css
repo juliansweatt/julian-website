@@ -26,15 +26,28 @@ mat-card-title
     font-weight: bold;
 }
 
+.job-focus {
+    margin: 4px 0;
+    color: var(--mat-sys-on-surface-variant);
+    font-weight: 500;
+}
+
+.resume-details .details {
+    align-items: flex-start;
+    line-height: 1.5;
+}
+
 .detail-reference {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    gap: 3px;
+    min-height: 24px;
     margin-inline-start: 4px;
     vertical-align: middle;
-    color: inherit;
+    color: var(--mat-sys-secondary);
+    font-size: 0.875em;
+    font-weight: 600;
 }
 
 .detail-reference mat-icon {
