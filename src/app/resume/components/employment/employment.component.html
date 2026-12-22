@@ -7,12 +7,22 @@
       </mat-card-title>
       <mat-card-content>
         <ul class="resume-details">
-          <li class="details" *ngFor="let detail of job.details">
+          <ng-container *ngFor="let detail of job.details">
+            <li class="details" *ngIf="!detail.extra || job.showExtraDetails">
               <mat-icon>chevron_right</mat-icon>
               <a *ngIf="detail.link; else plainDetail" [href]="detail.link" target="_blank" rel="noopener noreferrer">{{detail.text}}</a>
               <ng-template #plainDetail>{{detail.text}}</ng-template>
-          </li>
+            </li>
+          </ng-container>
         </ul>
+        <button *ngIf="job.hasExtraDetails" type="button" color="accent" class="show-details"
+          mat-icon-button
+          [attr.aria-label]="(job.showExtraDetails ? 'View fewer details for ' : 'View more details for ') + job.employer"
+          [attr.aria-expanded]="job.showExtraDetails"
+          [matTooltip]="job.showExtraDetails ? 'View less' : 'View more'"
+          (click)="job.showExtraDetails = !job.showExtraDetails">
+          <mat-icon>{{ job.showExtraDetails ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
       </mat-card-content>
     </mat-card>
 </div>

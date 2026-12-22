@@ -10,6 +10,8 @@ class job
   jobTitle: string;
   location: location;
   details: Array<EmploymentDetail>;
+  hasExtraDetails: boolean;
+  showExtraDetails = false;
   important: boolean;
 
   constructor(employer: string, startDate:date, endDate:date, jobTitle:string, 
@@ -21,6 +23,7 @@ class job
     this.jobTitle=jobTitle;
     this.location=location;
     this.details = details.map(detail => typeof detail === 'string' ? { text: detail } : detail);
+    this.hasExtraDetails = this.details.some(detail => detail.extra);
     this.important=important;
   }
 }

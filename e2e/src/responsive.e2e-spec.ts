@@ -71,6 +71,23 @@ test('shows readable employment, expands both histories and links projects', asy
     return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth &&
       Array.from(text.getClientRects()).every(line => line.right <= rect.right + 1);
   })).toBe(true);
+  const aws = page.locator('app-employment mat-card').filter({ hasText: 'Amazon Web Services' });
+  const awsDetails = aws.locator('.details');
+  const extra = aws.getByText('Built a security feature', { exact: false });
+  const ipv6 = aws.getByText('Designed and implemented IPv6 firewall', { exact: false });
+  const expand = aws.getByRole('button', { name: 'View more details for Amazon Web Services' });
+  await expect(awsDetails).toHaveCount(7);
+  await expect(ipv6).toBeVisible();
+  await expect(extra).toHaveCount(0);
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expand.click();
+  await expect(awsDetails).toHaveCount(10);
+  await expect(awsDetails.nth(5)).toContainText('Built a security feature');
+  await expect(awsDetails.nth(6)).toContainText('Designed and implemented IPv6 firewall');
+  const collapse = aws.getByRole('button', { name: 'View fewer details for Amazon Web Services' });
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await collapse.click();
+  await expect(extra).toHaveCount(0);
   for (const section of ['app-employment', 'app-education']) {
     const cards = page.locator(section + ' mat-card');
     const initial = await cards.count();

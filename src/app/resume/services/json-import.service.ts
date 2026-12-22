@@ -32,6 +32,7 @@ interface JsonEducation {
 export interface EmploymentDetail {
 	text: string;
 	link?: string;
+	extra?: boolean;
 }
 
 interface JsonEmployment {

@@ -26,7 +26,8 @@ mat-card-title
     font-weight: bold;
 }
 
-[mat-icon-button].show
+[mat-icon-button].show,
+[mat-icon-button].show-details
 {
     display: flex;
     justify-content: center;
