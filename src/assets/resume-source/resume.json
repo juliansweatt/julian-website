@@ -78,7 +78,7 @@
                     "link": "https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-client-vpn-native-aws-transit-gateway-attachment/"
                 },
                 {
-                    "text": "Built the `disconnect-on-session-timeout` flag, a security feature that required users to re-authenticate when VPN sessions expired. The flag reached 37% adoption by December 2026 and cut reconnection downtime from 2 minutes to under 5 seconds.",
+                    "text": "Built the `disconnect-on-session-timeout` flag, a security feature that required users to re-authenticate when VPN sessions expired and reached 37% adoption by December 2026. The feature also cut reconnection downtime from 2 minutes to under 5 seconds.",
                     "link": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-max-duration.html",
                     "extra": true
                 },

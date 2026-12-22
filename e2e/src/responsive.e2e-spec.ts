@@ -77,7 +77,11 @@ test('shows readable employment, expands both histories and links projects', asy
   const ipv6 = aws.getByText('Designed and implemented IPv6 firewall', { exact: false });
   const expand = aws.getByRole('button', { name: 'View more details for Amazon Web Services' });
   await expect(awsDetails).toHaveCount(6);
+  await expect(awsDetails.nth(1)).toContainText('invented a patented cross-region autoscaling system that automatically redistributed');
+  await expect(awsDetails.nth(1).locator('cite')).toHaveCSS('font-style', 'italic');
+  await expect(awsDetails.nth(2)).toContainText('4–8× and reducing CPU usage by 63%');
   await expect(ipv6).toBeVisible();
+  await expect(ipv6).toContainText('AWS Client VPN’s IPv6 support launch');
   await expect(extra).toHaveCount(0);
   await expect(expand).toHaveAttribute('aria-expanded', 'false');
   const primaryBullets = await awsDetails.allTextContents();
@@ -88,8 +92,10 @@ test('shows readable employment, expands both histories and links projects', asy
   await expect(awsDetails).toHaveCount(9);
   expect((await awsDetails.allTextContents()).slice(0, 6)).toEqual(primaryBullets);
   await expect(awsDetails.nth(6).locator('code')).toHaveText('disconnect-on-session-timeout');
+  await expect(awsDetails.nth(6)).toContainText('re-authenticate when VPN sessions expired and reached 37% adoption by December 2026. The feature also cut reconnection downtime from 2 minutes to under 5 seconds.');
   await expect(awsDetails.nth(7)).toContainText('Built AI workflows');
   await expect(awsDetails.nth(8)).toContainText('Helped launch AWS Wavelength');
+  await expect(awsDetails.nth(8)).toContainText('make the use of smaller AWS Regions easier');
   const collapse = aws.getByRole('button', { name: 'View fewer details for Amazon Web Services' });
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await collapse.click();
